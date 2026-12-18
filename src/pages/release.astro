@@ -1,0 +1,114 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const editions = [
+  { lang: 'es', file: 'CHANGELOG.ES.md' },
+  { lang: 'en', file: 'CHANGELOG.md' },
+];
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Release · Unicorn</title>
+  <link rel="icon" href={import.meta.env.BASE_URL + 'unicorn.logo.png'}><link rel="stylesheet" href={import.meta.env.BASE_URL + 'site.css'}>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<Header homeOnly />
+<main class="release">
+  <div class="sheet">
+    <a class="back-home" href={import.meta.env.BASE_URL} data-es="← Inicio" data-en="← Home">← Inicio</a>
+    <h1 data-es="Historial de cambios." data-en="Release notes.">Historial de cambios.</h1>
+    {editions.map(({ lang, file }) => <div class="edition" lang={lang} data-file={file}>
+      <p><a href={`https://github.com/quiro90/unicorn/blob/main/${lang === 'es' ? 'README.ES.md' : 'README.md'}`}>{lang === 'es' ? 'Leer el README del proyecto' : 'Read the project README'}</a>
+        {' · '}<a href={`https://github.com/quiro90/unicorn/blob/main/${file}`}>{lang === 'es' ? 'Ver historial en GitHub' : 'View changelog on GitHub'}</a></p>
+      <div class="entries" aria-live="polite"></div>
+    </div>)}
+  </div>
+</main>
+<Footer />
+</body>
+</html>
+<script>
+  import { parseChangelog } from '../changelog';
+
+  async function loadEdition() {
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+    const edition = document.querySelector<HTMLElement>(`.edition[lang="${lang}"]`)!;
+    if (edition.dataset.state) return;
+    edition.dataset.state = 'loading';
+    const entries = edition.querySelector<HTMLElement>('.entries')!;
+    entries.textContent = lang === 'es' ? 'Cargando historial…' : 'Loading release notes…';
+    try {
+      const url = `https://api.github.com/repos/quiro90/unicorn/contents/${edition.dataset.file}?ref=main`;
+      const response = await fetch(url, {
+        headers: { Accept: 'application/vnd.github.raw+json' },
+        cache: 'no-cache',
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      const releases = parseChangelog(await response.text());
+      if (!releases.length) throw new Error('Empty changelog');
+      const dates = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' });
+      const articles = releases.map(({ version, date, notes, sections }) => {
+        const article = document.createElement('article');
+        const header = document.createElement('header');
+        const title = document.createElement('h2');
+        title.textContent = 'v' + version;
+        header.append(title);
+        if (date && Number.isFinite(Date.parse(date))) {
+          const time = document.createElement('time');
+          time.dateTime = date;
+          time.textContent = dates.format(new Date(date));
+          header.append(time);
+        }
+        const body = document.createElement('div');
+        for (const note of notes) {
+          const paragraph = document.createElement('p');
+          paragraph.innerHTML = note;
+          body.append(paragraph);
+        }
+        for (const group of sections) {
+          if (group.title) {
+            const heading = document.createElement('h3');
+            heading.textContent = group.title;
+            body.append(heading);
+          }
+          const list = document.createElement('ul');
+          for (const item of group.items) {
+            const li = document.createElement('li');
+            li.innerHTML = item;
+            list.append(li);
+          }
+          body.append(list);
+        }
+        article.append(header, body);
+        return article;
+      });
+      entries.replaceChildren(...articles);
+      edition.dataset.state = 'ready';
+    } catch {
+      delete edition.dataset.state;
+      entries.textContent = lang === 'es'
+        ? 'No se pudo cargar el historial. Podés leerlo en GitHub.'
+        : 'Could not load release notes. You can read them on GitHub.';
+    }
+  }
+  document.addEventListener('unicorn-language', loadEdition);
+  loadEdition();
+</script>
+<style is:global>
+  .release{background:linear-gradient(165deg,#eaf6f2,#faf8fc 48%,#edf3fa);padding:clamp(7rem,12vw,11rem) 6vw 9rem;color:var(--ink)}
+  .release .sheet{max-width:940px;margin:auto}
+  .release .back-home{display:inline-block;margin-bottom:clamp(1rem,2vw,2rem);color:var(--deep);font-weight:700}
+  .release :is(h1,h2,h3){font-family:Outfit,sans-serif}
+  .release h1{font-size:clamp(2.8rem,7vw,5rem);letter-spacing:-.05em;line-height:1.05;margin:0 0 3rem}
+  .release article{border-top:1px solid #bdcfcc;display:grid;grid-template-columns:minmax(10rem,1fr) 3fr;gap:2rem;padding:2rem 0}
+  .release h2{font-size:1.7rem;letter-spacing:-.04em;margin:0}
+  .release time{display:block;font-size:.85rem;margin-top:.4rem;color:#51645f}
+  .release h3{font-size:1.05rem;color:#355d54;margin:0 0 .5rem}
+  .release ul{padding-left:1.15rem;margin:.5rem 0 1rem}
+  .release :is(li,p){line-height:1.65}
+  html[lang="es"] .edition[lang="en"],html[lang="en"] .edition[lang="es"]{display:none}
+  @media(max-width:620px){.release article{grid-template-columns:1fr;gap:1rem}}
+</style>

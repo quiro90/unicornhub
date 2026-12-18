@@ -1,0 +1,75 @@
+---
+const sections = [
+  ['home', 'Inicio', 'Home'],
+  ['magic', 'Conocé Unicorn', 'Meet Unicorn'],
+  ['problem', 'Con y sin Unicorn', 'With and without Unicorn'],
+  ['hooks', 'Búsqueda inteligente', 'Smart search'],
+  ['choice', 'Búsqueda web', 'Web search'],
+  ['memory', 'Memoria entre agentes', 'Memory across agents'],
+  ['manager', 'Unicorn Manager', 'Unicorn Manager'],
+  ['speed', 'Un toque de magia', 'A touch of magic'],
+  ['demo', 'Conocé más', 'Learn more'],
+  ['/como-funciona/', 'Cómo funciona', 'How it works'],
+  ['involucrate', 'Involucrate', 'Get involved'],
+];
+const { guide = false, homeOnly = false } = Astro.props;
+const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
+  ['/', 'Volver al inicio', 'Back to home'],
+  ['#codigo', 'Buscar en código', 'Search code'],
+  ['#rutas', 'Explorar rutas', 'Explore paths'],
+  ['#documentos', 'Leer documentos', 'Read documents'],
+  ['#web', 'Consultar la web', 'Search the web'],
+  ['#memoria', 'Consultar la memoria', 'Recall session notes'],
+  ['#agente', 'Integración con tu agente', 'Agent integration'],
+  ['#manager', 'Unicorn Manager', 'Unicorn Manager'],
+  ['#involucrate', 'Involucrate', 'Get involved'],
+] : sections.map(([id, es, en]) => [id.startsWith('/') ? id : '#' + id, es, en]);
+---
+<div class="progress" id="progress">
+</div>
+<nav>
+<div class="brand">
+<a href={import.meta.env.BASE_URL + '#home'} aria-label="Unicorn">
+<img src={import.meta.env.BASE_URL + 'unicorn.logo.png'} alt="">
+</a>
+<button id="menubtn" aria-expanded="false" aria-controls="menu">☰ &nbsp;<span data-es="Explorar" data-en="Explore">Explorar</span>
+</button>
+</div>
+<div class="navright">
+<a class="nav-github" href="https://github.com/quiro90/unicorn"><span aria-hidden="true">☆</span> GitHub</a>
+<button id="lang">ES / EN</button>
+</div>
+<div class="menu" id="menu" hidden>
+{links.map(([href, es, en]) => <a href={href.startsWith('/') ? import.meta.env.BASE_URL + href.slice(1) : href} data-es={es} data-en={en}>{es}</a>)}
+</div>
+</nav>
+<script>
+  const menu = document.getElementById('menu')!;
+  const button = document.getElementById('menubtn')!;
+  function openMenu(open: boolean) {
+    menu.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+  button.onclick = () => openMenu(menu.hidden);
+  document.addEventListener('click', e => {
+    if (!button.contains(e.target as Node)) openMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) { openMenu(false); button.focus(); }
+  });
+  function translate(lang: string) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll<HTMLElement>('[data-es][data-en]').forEach(el => {
+      el.textContent = el.dataset[lang]!;
+    });
+    document.dispatchEvent(new Event('unicorn-language'));
+  }
+  let language = 'es';
+  try { if (localStorage.getItem('unicorn-language') === 'en') language = 'en'; } catch {}
+  translate(language);
+  document.getElementById('lang')!.onclick = () => {
+    language = document.documentElement.lang === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('unicorn-language', language); } catch {}
+    translate(language);
+  };
+</script>

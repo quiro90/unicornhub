@@ -1,0 +1,199 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const overview = [
+  {
+    title: ['Encontrar por palabras', 'Find by keyword'],
+    text: ['La búsqueda léxica reúne los fragmentos candidatos. BM25F les da más peso a los términos poco frecuentes y tiene en cuenta dónde aparecen. En una función, por ejemplo, una coincidencia en el nombre pesa más que en el cuerpo.', 'Lexical search gathers candidate passages. BM25F gives rare terms more weight and takes their location into account. In a function, for example, a match in the name carries more weight than one in the body.'],
+  },
+  {
+    title: ['Comparar por significado', 'Compare by meaning'],
+    text: ['Para buscar por significado, Unicorn compara tu consulta con los mejores candidatos mediante embeddings locales. Un embedding representa un texto como un vector de números. La similitud coseno mide si dos vectores apuntan en direcciones parecidas, incluso cuando los textos usan palabras distintas.', 'To search by meaning, Unicorn compares your query with the top candidates using local embeddings. An embedding represents a piece of text as a vector of numbers. Cosine similarity measures whether two vectors point in similar directions, even when the texts use different words.'],
+  },
+  {
+    title: ['Combinar los resultados', 'Combine the rankings'],
+    text: ['Reciprocal Rank Fusion (RRF) combina los puestos de cada fragmento en las listas léxica y semántica. Un pasaje bien situado en ambas gana prioridad. Unicorn entrega primero los fragmentos más relevantes que caben en el presupuesto de salida.', 'Reciprocal Rank Fusion (RRF) combines each passage’s position in the lexical and semantic lists. A passage near the top of both gains priority. Unicorn returns the most relevant passages that fit the output budget first.'],
+  },
+];
+
+const routes = [
+  {
+    id: 'codigo', name: ['Código', 'Code'], title: ['Qué recibe tu agente al buscar código.', 'What your agent gets from a code search.'],
+    intro: ['Con rg o grep, el patrón determina qué líneas coinciden. Si el agente agrega --words o --weight, Unicorn puede acortar la respuesta y mostrar las coincidencias dentro de su función. Si los extractos ocupan más que las líneas originales, devuelve las líneas ordenadas.', 'With rg or grep, the pattern determines which lines match. When your agent adds --words or --weight, Unicorn can shorten the response and show matches inside their function. If the snippets take up more space than the original lines, it returns the ranked lines.'],
+    cmd: 'unicorn rg timeout src/ --words "http client" --weight "src/net/"',
+    steps: [
+      ['Buscar', 'Search', 'El patrón timeout encuentra tanto el tiempo de espera de una petición HTTP como el de una consulta a la base de datos. Sin opciones de relevancia, Unicorn reordena las líneas hasta el límite de salida y puede añadir definiciones relacionadas y sugerencias de archivos.', 'The pattern timeout matches both HTTP requests and database queries. Without ranking options, Unicorn reorders the matching lines up to the output limit and may add related definitions and file suggestions.', '$ unicorn rg timeout src/\nsrc/net/client.py:8:def fetch(url, timeout=30):\nsrc/db.py:21:    db.connect(timeout=5)\n…'],
+      ['Priorizar', 'Prioritize', 'Con --words "http client", el agente indica el tema. Dos o más palabras conceptuales permiten que Blink compare los resultados por significado. Con --weight "src/net/", las coincidencias de esa carpeta ganan prioridad. El patrón sigue buscando en todo src/.', 'With --words "http client", the agent names the topic. Two or more topic words let Blink compare matches by meaning. With --weight "src/net/", matches in that folder get priority. The pattern still searches all of src/.', '--words "http client"\n--weight "src/net/"\n\n1   src/net/client.py\n2   src/db.py'],
+      ['Acortar', 'Shorten', 'Si la búsqueda original ocupa 2000 tokens, con cualquiera de las dos opciones Unicorn asigna por defecto hasta 800 a los mejores resultados (40 %) y 400 al resto (20 %). Puede devolver menos si hay pocas coincidencias útiles.', 'If the original results take up 2,000 tokens, either option gives the top matches up to 800 tokens (40%) and the rest up to 400 (20%) by default. Unicorn can return less if few matches are useful.', '-- high relevance (2 of 84 matches in 12 files):\n[1] src/net/client.py:8-9 fetch\n8:def fetch(url, timeout=30):\n9:    return http.get(url, timeout=timeout)\n…'],
+    ],
+    note: ['Por defecto, Unicorn aplica los porcentajes cuando la salida supera los 600 tokens. El límite total se ajusta entre 600 y 5000 tokens. Podés cambiar estos valores en las opciones avanzadas de Unicorn Manager.', 'By default, Unicorn applies percentages when the original output exceeds 600 tokens. The combined limit scales between 600 and 5,000 tokens. You can change these settings in Unicorn Manager’s advanced options.'],
+  },
+  {
+    id: 'rutas', name: ['Rutas', 'Paths'], title: ['Primero, un mapa de la carpeta.', 'First, a map of the folder.'],
+    intro: ['Con ls, el agente explora la estructura de cualquier carpeta. El listado se obtiene de las entradas del sistema de archivos. Para elegir una ruta por su nombre o recorrer subcarpetas alcanza con esa información.', 'With ls, the agent explores the structure of any folder. The listing comes from filesystem entries. Those names and paths are enough to choose a file or explore a subfolder.'],
+    cmd: 'unicorn ls src/',
+    steps: [
+      ['Listar', 'List', 'Por defecto, ls recorre un nivel de la carpeta indicada. La opción -a incluye las entradas ocultas.', 'By default, ls walks one level of the given directory. The -a option includes hidden entries.', 'src/\n  client.py\n  net/\n  test.py'],
+      ['Ampliar', 'Go deeper', 'Si el agente necesita ver qué contiene una subcarpeta, puede pedir un recorrido recursivo con -R.', 'If the agent needs to see inside subfolders, it can request a recursive walk with -R.', '$ unicorn ls -R src/\nsrc/client.py\nsrc/net/\nsrc/net/retry.py\nsrc/test.py'],
+      ['Abrir', 'Open', 'Con la ruta elegida, cat permite leer solo un tramo. El agente controla cuánto contexto trae a la conversación. Si pide leer un archivo .env, una clave o un certificado, Unicorn no oculta automáticamente su contenido.', 'Once it has a path, the agent can use cat to read a line range and control how much context enters the conversation. If your agent asks to read an .env file, a key or a certificate, Unicorn doesn’t automatically hide its contents.', '$ unicorn cat src/net/retry.py:8-9\n8  def backoff(attempt):\n9      return 2 ** attempt'],
+    ],
+  },
+  {
+    id: 'documentos', name: ['Documentos', 'Documents'], title: ['Del documento al pasaje.', 'From document to passage.'],
+    intro: ['Unicorn convierte documentos de Office y OpenDocument a Markdown. Con cat, el agente recibe el texto completo hasta el límite de salida, de 5000 tokens por defecto. Si agrega --words, puede leer solo los pasajes relevantes.', 'Unicorn converts Office and OpenDocument files to Markdown. With cat, your agent gets the full text up to the output limit, which defaults to 5,000 tokens. Adding --words lets it focus on relevant passages.'],
+    cmd: 'unicorn cat rollout.docx --words "rollback criteria"',
+    steps: [
+      ['Leer', 'Read', 'Unicorn abre el archivo y reconoce su formato. También puede leer una ruta dentro de un archivo comprimido.', 'Unicorn opens the file and identifies its format. It can also read a path inside an archive.', 'rollout.docx\nbackup.zip/docs/rollout.docx'],
+      ['Convertir', 'Convert', 'Los títulos y las tablas pasan a una representación de texto que conserva su estructura.', 'Headings and tables become text that preserves their structure.', '# Rollout\n## Rollback criteria\n| Signal | Threshold |\n| Errors | > 5%      |'],
+      ['Seleccionar', 'Select', 'Con --words, los términos de la consulta guían la selección. En este ejemplo, el encabezado «Rollback criteria» aporta una coincidencia directa. El resultado conserva el umbral y la duración tal como figuran en el documento.', 'With --words, query terms guide passage selection. Here the heading “Rollback criteria” is a direct match. The result preserves the threshold and duration as written in the document.', '## Rollback criteria\nRoll back if errors exceed 5% for two minutes.'],
+    ],
+  },
+  {
+    id: 'web', name: ['Web', 'Web'], title: ['De una pregunta a la sección que la responde.', 'From a question to the section that answers it.'],
+    intro: ['Con una pregunta, el agente busca en varias fuentes y recibe enlaces para seguir leyendo. Si ya conoce la URL, puede pedir el índice de la página, hacer una pregunta sobre su contenido o abrir una sección por su ancla.', 'With a question, the agent searches across sources and gets links to explore. If it already has a URL, it can request the page outline, ask a question about its contents or open a section by its anchor.'],
+    note: ['En el Manager podés ordenar tus API de búsqueda y, por separado, las de respuestas con citas. Si una falla, Unicorn prueba la siguiente disponible en su grupo. Por defecto espera 20 minutos antes de volver a usar la que falló. Podés ajustar ese plazo.', 'In the Manager, you can set the order of your search APIs and, separately, your cited-answer APIs. If one fails, Unicorn tries the next available provider in that group. By default, it waits 20 minutes before using the failed provider again. You can adjust that interval.'],
+    cmd: 'unicorn web "Python str.split maxsplit"',
+    steps: [
+      ['Buscar', 'Search', 'Sin claves de API, Unicorn consulta en paralelo fuentes como DuckDuckGo, Wikipedia y Stack Overflow. Si configuraste una API de respuestas, también le envía la pregunta y puede mostrar su respuesta con citas junto a los enlaces.', 'Without API keys, Unicorn searches sources such as DuckDuckGo, Wikipedia and Stack Overflow in parallel. If you set up an answer API, Unicorn also sends it the question and can show its cited answer alongside the links.', 'DuckDuckGo     → docs.python.org, stackoverflow.com\nStack Overflow → stackoverflow.com'],
+      ['Ordenar enlaces', 'Rank links', 'Unicorn agrupa los enlaces que apuntan a la misma URL. Combina el puesto que ocupa cada enlace en sus fuentes (RRF) y pondera las palabras de la consulta en el título y la descripción (BM25F). Así, el agente puede elegir qué página abrir primero.', 'Unicorn groups links that point to the same URL. It combines each link’s rank across sources (RRF) and weighs query terms in its title and description (BM25F). The agent can then choose which page to open first.', 'Built-in Types — Python 3\ndocs.python.org/3/library/stdtypes.html'],
+      ['Leer la sección', 'Read the section', 'Con el ancla #str.split, Unicorn va directo a la definición del método. Si el ancla no existe, avisa. También podés pasarle una URL y una pregunta para que seleccione pasajes por sus palabras y significado, conservando el texto y el orden originales. El lector admite páginas de texto preformateado.', 'With the #str.split anchor, Unicorn goes straight to the method definition. If the anchor is missing, it tells you. You can also pass a URL and a question to select passages by keyword and meaning, preserving their original wording and order. The reader supports preformatted text pages too.', '$ unicorn web "https://docs.python.org/3/library/stdtypes.html#str.split"\nstr.split(sep=None, maxsplit=-1)'],
+    ],
+  },
+  {
+    id: 'memoria', name: ['Memoria', 'Memory'], title: ['De una conversación a una nota.', 'From a conversation to a note.'],
+    intro: ['Activá la memoria de sesiones en Unicorn Manager para que tus agentes puedan consultar las decisiones y los pendientes del proyecto en notas locales.', 'Enable session memory in Unicorn Manager so your agents can look up project decisions and pending tasks in local notes.'],
+    note: ['Antes de procesar cada conversación, Unicorn oculta los datos sensibles que reconoce. Puede pasar por alto algunos secretos. Sesiones Cloud es opcional y viene desactivado. Si lo activás, Unicorn puede enviar fragmentos de tus conversaciones a los proveedores que configuraste.', 'Before processing each conversation, Unicorn masks the sensitive data it recognizes. It may miss some secrets. Cloud Sessions is optional and off by default. If you turn it on, Unicorn may send excerpts from your conversations to the providers you’ve configured.'],
+    cmd: 'unicorn recall "rollout"',
+    steps: [
+      ['Leer el historial', 'Read history', 'Unicorn lee tus mensajes y las respuestas del agente en los historiales locales de clientes como Claude Code, Codex, Gemini CLI, Cursor y OpenCode. Omite las llamadas a herramientas y sus resultados. Cada tanda prioriza las sesiones recientes y reserva espacio para las antiguas.', 'Unicorn reads your messages and the agent’s replies from local histories kept by clients such as Claude Code, Codex, Gemini CLI, Cursor and OpenCode. It skips tool calls and their output. Each batch prioritizes recent sessions and reserves room for older ones.', 'Codex · rollout\n“Roll back if errors exceed 5% for two minutes.”'],
+      ['Crear notas', 'Write notes', 'Por defecto, Gemma procesa la conversación por bloques en tu equipo. Con Sesiones Cloud, Unicorn prueba primero los proveedores configurados y recurre a Gemma si ninguno está disponible. Cada nota resume en una línea qué se decidió, se hizo, se descartó o quedó pendiente. Unicorn agrupa las notas por tema con Blink y toma la fecha y el agente del historial original.', 'By default, Gemma processes the conversation in blocks on your computer. With Cloud Sessions on, Unicorn tries your configured providers first and falls back to Gemma if none are available. Each note sums up what was decided, completed, dropped or left open in one line. Unicorn groups notes by topic with Blink and takes the date and agent name from the original history.', '# Rollout\n- Rollback agreed: errors above 5% for two minutes.'],
+      ['Consultar', 'Recall', 'Cuando otro agente ejecuta recall, Unicorn busca el tema en su base SQLite local. Da prioridad al proyecto actual y muestra las líneas pertinentes. Consultar las notas no requiere arrancar Gemma.', 'When another agent runs recall, Unicorn looks up the topic in its local SQLite database. It prioritizes the current project and returns the relevant lines. Reading the notes does not require starting Gemma.', '$ unicorn recall "rollout"\nRollout\n  Rollback agreed: errors above 5% for two minutes.'],
+    ],
+  },
+  {
+    id: 'agente', name: ['Integración', 'Integration'], title: ['Cómo se comunica con tu agente.', 'How Unicorn works with your agent.'],
+    intro: ['Unicorn Manager instala una skill en cada cliente que elegís. Esta guía breve le indica al agente cuándo llamar a Unicorn. Un hook es una acción que el cliente ejecuta automáticamente al ocurrir un evento, como iniciar una sesión o pedir una herramienta.', 'Unicorn Manager installs a skill in each client you choose. This short guide tells the agent when to call Unicorn. A hook is an action the client runs automatically when an event occurs, such as starting a session or requesting a tool.'],
+    note: ['Unicorn sigue siendo experimental. Cada cliente define sus propios eventos y el formato de sus respuestas. El conector de Unicorn se adapta a esas reglas, y algunos comandos pueden comportarse de forma distinta a la esperada según el cliente o su versión.', 'Unicorn is still experimental. Each client defines its own events and response format. Unicorn’s connector adapts to those rules, and some commands may behave differently than expected depending on the client or its version.'],
+    cmd: 'unicorn rg timeout src/',
+    steps: [
+      ['Al iniciar', 'At startup', 'En clientes como Claude Code y Codex, el hook SessionStart añade la guía al contexto inicial. Así el agente conoce los comandos desde el primer turno. Con la memoria de sesiones activa, también puede recibir temas pendientes del proyecto.', 'In clients such as Claude Code and Codex, the SessionStart hook adds the guide to the initial context. The agent learns the commands before its first turn. With session memory enabled, it can also receive open topics from the project.', 'SessionStart\n  → Put `unicorn` in front of the usual tools'],
+      ['Con hook', 'With a hook', 'Si el cliente admite reescribir una llamada antes de ejecutarla, el hook reconoce una búsqueda compatible y conserva sus argumentos. En este ejemplo, el agente pide rg y recibe las coincidencias ordenadas por Unicorn.', 'When a client allows tool calls to be rewritten before execution, the hook recognizes a supported search and preserves its arguments. Here the agent requests rg and receives matches ranked by Unicorn.', 'rg timeout src/\n  → unicorn rg timeout src/'],
+      ['Solo con skill', 'With the skill alone', 'En clientes sin hook, podés pedirle al agente que lea la skill al empezar la sesión. La guía le enseña a escribir unicorn delante del comando y a usar --words o --weight para acotar búsquedas largas.', 'In clients without a hook, you can ask the agent to read the skill at the start of the session. It shows the agent how to prefix commands with unicorn and use --words or --weight to narrow down long search results.', 'SKILL.md\n  → $ unicorn rg timeout src/ --words "http client"'],
+    ],
+  },
+  {
+    id: 'manager', name: ['Unicorn Manager', 'Unicorn Manager'], title: ['Qué instala y gestiona Unicorn Manager.', 'What Unicorn Manager installs and manages.'],
+    intro: ['Unicorn Manager es el asistente gráfico que instala la herramienta de línea de comandos para tu usuario. El ejecutable que descargás ya incluye el binario de Unicorn, la skill y las instrucciones para registrar los hooks de cada cliente compatible. También sabe dónde descargar los modelos y cómo verificar los archivos.', 'Unicorn Manager is the graphical app that installs the command-line tool for your user account. The executable you download includes the Unicorn binary, the skill and the instructions for registering hooks in each supported client. It also knows where to download the models and how to verify the files.'],
+    note: ['Una vez configurado, tu agente llama directamente a Unicorn. Podés cerrar el Manager y volver a abrirlo cuando quieras cambiar de agentes, ajustar los proveedores web o gestionar la memoria de sesiones.', 'Once configured, your agent calls Unicorn directly. You can close the Manager and reopen it whenever you want to change agents, configure web providers or manage session memory.'],
+    cmd: 'unicorn-manager',
+    steps: [
+      ['Elegir', 'Choose', 'Elegís los agentes y sus perfiles. Si agregás un proveedor web, el Manager guarda su clave en el almacén seguro del sistema. Antes de instalar, te muestra un resumen para confirmar.', 'Choose your agents and their profiles. If you add a web provider, the Manager saves its key in the system credential store. You review a summary before installing.', 'Claude Code · Codex · Gemini CLI\nHermes Agent · OpenClaw'],
+      ['Instalar', 'Install', 'El Manager copia Unicorn y el propio Manager en ~/.unicorn/bin y añade esa carpeta a tu PATH. Instala la skill en los perfiles elegidos y registra el hook donde el cliente lo admite.', 'The Manager copies Unicorn and itself into ~/.unicorn/bin and adds that directory to your PATH. It installs the skill in the selected profiles and registers the hook where the client supports it.', '~/.unicorn/bin/\n  unicorn\n  unicorn-manager'],
+      ['Descargar', 'Download', 'Al final descarga los dos modelos Blink y comprueba sus archivos con SHA-256. Si activás la memoria de sesiones, prepara también Gemma 4 E4B y descarga llama-server de llama.cpp o usa una copia que ya tengas.', 'Finally, the Manager downloads the two Blink models and checks their files using SHA-256. If you enable session memory, it also sets up Gemma 4 E4B and either downloads llama-server from llama.cpp or uses an existing copy.', '~/.unicorn/models/\n  blink-code-16m\n  blink-multilingual-64m'],
+    ],
+  },
+];
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cómo funciona · Unicorn</title>
+  <link rel="icon" href={import.meta.env.BASE_URL + 'unicorn.logo.png'}><link rel="stylesheet" href={import.meta.env.BASE_URL + 'site.css'}>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<Header guide />
+<main class="guide">
+  <div class="guide-intro">
+    <div>
+      <a href={import.meta.env.BASE_URL} data-es="← Inicio" data-en="← Home">← Inicio</a>
+      <h1><span data-es="Cómo funciona" data-en="How">Cómo funciona</span> <span class="unicorn-accent">Unicorn</span><span data-es="." data-en=" works.">.</span></h1>
+      <p data-es="Tu agente puede buscar una condición en un informe, una definición en el código o una respuesta en la web. El comando determina dónde buscar y qué cuenta como coincidencia. Elegí un recorrido para seguir la consulta paso a paso." data-en="Your agent can look for a condition in a report, a definition in code or an answer on the web. The command determines where to search and what counts as a match. Choose a path to follow the query step by step.">Tu agente puede buscar una condición en un informe, una definición en el código o una respuesta en la web. El comando determina dónde buscar y qué cuenta como coincidencia. Elegí un recorrido para seguir la consulta paso a paso.</p>
+      <div class="route-links">{routes.map(r => <a href={'#'+r.id} data-es={r.name[0]} data-en={r.name[1]}>{r.name[0]}</a>)}</div>
+    </div>
+    <img src={import.meta.env.BASE_URL + 'unicorn.pet.pc.png'} alt="" width="240" height="240">
+  </div>
+  <section class="ranking">
+    <h2 data-es="Cómo se ordena una búsqueda." data-en="How search results are ranked.">Cómo se ordena una búsqueda.</h2>
+    <ol>{overview.map(({ title, text }) => <li>
+      <h3 data-es={title[0]} data-en={title[1]}>{title[0]}</h3>
+      <p data-es={text[0]} data-en={text[1]}>{text[0]}</p>
+    </li>)}</ol>
+    <p class="note" data-es="Unicorn elige el modelo según el contenido de cada candidato. blink-code-16M compara fragmentos de código y blink-multilingual-64M compara prosa, documentos y páginas web. Ambos se ejecutan en tu equipo. Si falta un modelo, sus candidatos conservan el orden léxico." data-en="Unicorn chooses a model for each candidate. blink-code-16M compares code snippets and blink-multilingual-64M compares prose, documents and web pages. Both run on your machine. If a model is unavailable, its candidates keep their lexical ranking.">Unicorn elige el modelo según el contenido de cada candidato. blink-code-16M compara fragmentos de código y blink-multilingual-64M compara prosa, documentos y páginas web. Ambos se ejecutan en tu equipo. Si falta un modelo, sus candidatos conservan el orden léxico.</p>
+    <p class="note" data-es="Si activás la memoria de sesiones, por defecto Unicorn usa Gemma 4 con llama.cpp en tu equipo cuando hay poca actividad. En segundo plano convierte conversaciones anteriores en notas que tus agentes pueden consultar después." data-en="If you enable session memory, Unicorn uses Gemma 4 locally by default. It runs through llama.cpp when your machine is quiet. It turns past conversations into notes in the background so your agents can look them up later.">Si activás la memoria de sesiones, por defecto Unicorn usa Gemma 4 con llama.cpp en tu equipo cuando hay poca actividad. En segundo plano convierte conversaciones anteriores en notas que tus agentes pueden consultar después.</p>
+  </section>
+  {routes.map((r, i) => <article id={r.id}>
+    <div class="copy">
+      <small>0{i+1} · <span data-es={r.name[0]} data-en={r.name[1]}>{r.name[0]}</span></small>
+      <h2 data-es={r.title[0]} data-en={r.title[1]}>{r.title[0]}</h2>
+      <p data-es={r.intro[0]} data-en={r.intro[1]}>{r.intro[0]}</p>
+      {r.note && <p class="note" data-es={r.note[0]} data-en={r.note[1]}>{r.note[0]}</p>}
+    </div>
+    <div class="example">
+      <div class="command"><span aria-hidden="true">$ </span><code>{r.cmd}</code></div>
+      <div class="steps" role="group" aria-label={r.cmd}>{r.steps.map(([es,en], n) => <button type="button" aria-controls={r.id+'-'+n} aria-pressed={n===0}><b aria-hidden="true">{n+1}</b> <span data-es={es} data-en={en}>{es}</span></button>)}</div>
+      {r.steps.map(([, , es,en,output], n) => <div class="frame" id={r.id+'-'+n} hidden={n!==0}>
+        <p data-es={es} data-en={en}>{es}</p>
+        <small data-es="Ejemplo ilustrativo" data-en="Illustrative example">Ejemplo ilustrativo</small>
+        <pre>{output}</pre>
+      </div>)}
+    </div>
+  </article>)}
+</main>
+<Footer />
+<script>
+  document.querySelectorAll('.example').forEach(example => {
+    const buttons = example.querySelectorAll('button');
+    const frames = example.querySelectorAll<HTMLElement>('.frame');
+    buttons.forEach((button, index) => button.onclick = () => {
+      buttons.forEach((item, n) => item.setAttribute('aria-pressed', String(index === n)));
+      frames.forEach((frame, n) => frame.hidden = index !== n);
+    });
+  });
+  function progress() {
+    const height = document.documentElement.scrollHeight - innerHeight;
+    document.getElementById('progress')!.style.width = (height ? scrollY / height * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', progress, { passive: true });
+  progress();
+</script>
+</body>
+</html>
+<style>
+  .guide{background:linear-gradient(150deg,#edf8f5,#f9f7fc 48%,#eaf2f8);padding:clamp(6rem,10vw,9rem) max(6vw,calc((100% - 1100px)/2)) 10rem;color:var(--ink)}
+  .guide-intro,article{display:grid;align-items:center;gap:clamp(2rem,5vw,5rem)}
+  .guide-intro{grid-template-columns:1fr auto;padding-bottom:4rem}
+  .guide-intro img{width:clamp(120px,19vw,240px);height:auto}
+  .guide-intro a{color:var(--deep);font-weight:700}
+  .ranking{padding-bottom:clamp(2rem,5vw,4rem)}
+  .ranking ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem 2.3rem;padding:0;list-style-position:inside}
+  .ranking li::marker{color:var(--deep);font-weight:700}
+  .ranking h3{display:inline;font:700 1.15rem Outfit,sans-serif}
+  .ranking li p{margin:.5rem 0 0}
+  .ranking p.note{max-width:85ch}
+  .guide h1,.guide h2{font-family:Outfit,sans-serif;letter-spacing:-.045em;line-height:1.05;margin:.4em 0 .3em}
+  .guide h1{font-size:clamp(3rem,6.5vw,5.8rem)}
+  .unicorn-accent{color:var(--mint)}
+  .guide h2{font-size:clamp(2.15rem,3.9vw,3.5rem)}
+  .guide p{font-size:1.04rem;line-height:1.65;color:#46575c;max-width:58ch}
+  .route-links,.steps{display:flex;flex-wrap:wrap;gap:.5rem}
+  .route-links{margin-top:1.5rem}
+  .route-links a,.steps button{border-radius:2rem;border:1px solid #bdcece;text-decoration:none;padding:.45rem .9rem;background:#ffffffbd}
+  article{grid-template-columns:4fr 5fr;border-top:1px solid #cbdadc;padding:clamp(3rem,6vw,5.5rem) 0;scroll-margin-top:65px}
+  .copy small,.frame small{font-weight:700;color:#526a71;letter-spacing:.07em}
+  .guide .note{border-left:3px solid #a4cfc6;padding-left:.9rem;font-size:.91rem}
+  .example{min-width:0;border:1px solid #cedadc;background:white;border-radius:1.4rem;overflow:hidden;box-shadow:0 14px 40px #173d4010}
+  .command{padding:1rem 1.4rem;background:#203738;color:#effcf7;overflow-wrap:anywhere}
+  .command span{color:#95d7c6}
+  .steps{padding:1.2rem 1.3rem .4rem}
+  .steps button{cursor:pointer;color:#384c50;font:inherit;font-size:.88rem;font-weight:700}
+  .steps b{font:normal .78rem monospace;margin-right:.15rem}
+  .steps button[aria-pressed=true]{background:#d0eae3;border-color:#82b3a6;color:#163d35}
+  .frame{padding:0 1.4rem 1.4rem;min-height:15rem}
+  .frame small{font-size:.69rem;text-transform:uppercase}
+  pre{margin:.4rem 0 0;padding:1rem;border-radius:.7rem;background:#f1f6f5;color:#24403e;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.5;text-align:left}
+  @media(prefers-reduced-motion:no-preference){.frame:not([hidden]) pre{animation:arrive .28s ease-out}@keyframes arrive{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}}
+  @media(max-width:720px){article,.guide-intro{grid-template-columns:1fr}.guide-intro{position:relative}.guide-intro img{position:absolute;right:0;top:-2.1rem;width:70px}.guide h1{margin-top:.7em}.frame{min-height:0}}
+</style>

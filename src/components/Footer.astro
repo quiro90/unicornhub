@@ -1,0 +1,52 @@
+---
+import { readProjectFile } from '../repository';
+
+const readme = await readProjectFile('README.md');
+const supportLinks = [...readme.matchAll(/href="(https:\/\/[^"]+)"/g)].map(match => new URL(match[1]));
+const paypal = supportLinks.find(url => url.hostname === 'www.paypal.com');
+const cafecito = supportLinks.find(url => url.hostname === 'cafecito.app');
+---
+<footer id="involucrate">
+<svg class="footer-cloud" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#fff" d="M0 100 L0 64 C25 48 55 48 81 65 C92 32 132 19 169 38 C184 12 222 0 255 17 C280 27 291 42 299 56 C331 36 365 41 385 63 C403 24 451 17 485 39 C512 8 563 5 592 35 C606 48 614 54 618 67 C649 44 688 43 711 61 C736 26 778 16 812 39 C841 10 885 14 911 44 C931 36 965 40 984 65 C1010 34 1047 32 1072 49 C1090 19 1139 13 1169 39 C1191 11 1235 7 1265 33 C1280 46 1289 52 1291 66 C1324 42 1357 50 1376 65 C1398 43 1424 45 1440 57 L1440 100 Z"/>
+</svg>
+<div class="footer-columns">
+  <div>
+    <h3 data-es="Soporte" data-en="Support">Soporte</h3>
+    <ul>
+      <li>FAQ <small data-es="Próximamente" data-en="Coming soon">Próximamente</small></li>
+      <li><a href="https://github.com/quiro90/unicorn/issues" data-es="Reportar un fallo" data-en="Report a bug">Reportar un fallo</a></li>
+      <li><a href="https://github.com/quiro90/unicorn/pulls" data-es="Cambios pendientes de revisión" data-en="Changes awaiting review">Cambios pendientes de revisión</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3 data-es="Comunidad" data-en="Community">Comunidad</h3>
+    <small data-es="Próximamente" data-en="Coming soon">Próximamente</small>
+    <ul>
+      <li>Discord</li>
+      <li data-es="Noticias" data-en="News">Noticias</li>
+      <li class="footer-social"><span data-es="Redes" data-en="Social">Redes</span>
+        <svg role="img" aria-label="X (Twitter)" viewBox="0 0 24 24"><title>X (Twitter)</title><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-7.4L5.6 22H2.4l8.2-9.4L2 2h6.3l4.4 6.8L18.9 2ZM17.8 20h1.7L7.3 3.9H5.5L17.8 20Z"/></svg>
+        <svg role="img" aria-label="Instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><title>Instagram</title><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </li>
+    </ul>
+  </div>
+  <div>
+    <h3 data-es="Material" data-en="Resources">Material</h3>
+    <ul>
+      <li><a href={import.meta.env.BASE_URL + 'como-funciona/'} data-es="Cómo funciona" data-en="How it works">Cómo funciona</a></li>
+      <li><span data-es="Documentación" data-en="Documentation">Documentación</span> <small data-es="Próximamente" data-en="Coming soon">Próximamente</small></li>
+      <li><a href={import.meta.env.BASE_URL + 'release/'}>Release</a></li>
+      <li><a href="https://github.com/quiro90/unicorn" data-es="Código fuente" data-en="Source code">Código fuente</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3 data-es="Doná" data-en="Donate">Doná</h3>
+    <ul>
+      {paypal && <li><a href={paypal.href}><span aria-hidden="true">💜</span> PayPal</a></li>}
+      {cafecito && <li><a href={cafecito.href}><span aria-hidden="true">☕</span> Cafecito</a></li>}
+    </ul>
+  </div>
+</div>
+<span data-es="Unicorn · A little magic ✦ por Juan Quiroga" data-en="Unicorn · A little magic ✦ by Juan Quiroga">Unicorn · A little magic ✦ por Juan Quiroga</span>
+</footer>
