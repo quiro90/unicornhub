@@ -72,7 +72,59 @@ const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
     if (e.key === 'Escape' && !menu.hidden) { openMenu(false); button.focus(); }
   });
 
-  function currentTheme(): 'light' | 'dark' {
+  type Lang = 'es' | 'en';
+  type Theme = 'light' | 'dark';
+
+  function readSharedPref(): { language: Lang | null; theme: Theme | null } {
+    try {
+      const pair = document.cookie
+        .split(';')
+        .map(part => part.trim())
+        .find(part => part.startsWith('unicorn_pref='))
+        ?.slice('unicorn_pref='.length);
+      if (!pair) return { language: null, theme: null };
+      const [rawLang, rawTheme] = pair.split('.');
+      return {
+        language: rawLang === 'es' || rawLang === 'en' ? rawLang : null,
+        theme: rawTheme === 'light' || rawTheme === 'dark' ? rawTheme : null,
+      };
+    } catch {
+      return { language: null, theme: null };
+    }
+  }
+
+  function writeSharedPref(language: Lang | null, theme: Theme | null) {
+    if (!language && !theme) return;
+    try {
+      const host = location.hostname;
+      const domain = host === 'unicornhub.cloud' || host.endsWith('.unicornhub.cloud') ? '; Domain=.unicornhub.cloud' : '';
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `unicorn_pref=${language ?? ''}.${theme ?? ''}; Path=/; Max-Age=31536000; SameSite=Lax${domain}${secure}`;
+    } catch {}
+  }
+
+  function readStorage<T extends string>(key: string, values: readonly T[]): T | null {
+    try {
+      const value = localStorage.getItem(key);
+      return values.find(item => item === value) ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  function systemLanguage(): Lang {
+    try {
+      return (navigator.language ?? '').toLowerCase().startsWith('es') ? 'es' : 'en';
+    } catch {
+      return 'en';
+    }
+  }
+
+  const shared = readSharedPref();
+  let chosenLanguage: Lang | null = shared.language ?? readStorage('unicorn-language', ['es', 'en']);
+  let chosenTheme: Theme | null = shared.theme ?? readStorage('unicorn-theme', ['light', 'dark']);
+
+  function currentTheme(): Theme {
     const chosen = document.documentElement.dataset.theme;
     if (chosen === 'light' || chosen === 'dark') return chosen;
     return darkMedia.matches ? 'dark' : 'light';
@@ -96,7 +148,7 @@ const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
     );
   }
 
-  function syncLangControl(lang: string) {
+  function syncLangControl(lang: Lang) {
     const isEs = lang !== 'en';
     langButton.querySelectorAll<HTMLElement>('[data-lang-part]').forEach(part => {
       part.classList.toggle('active', part.dataset.langPart === (isEs ? 'es' : 'en'));
@@ -105,7 +157,7 @@ const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
     langButton.setAttribute('title', isEs ? 'Cambiar a inglés' : 'Switch to Spanish');
   }
 
-  function translate(lang: string) {
+  function translate(lang: Lang) {
     document.documentElement.lang = lang;
     document.querySelectorAll<HTMLElement>('[data-es][data-en]').forEach(el => {
       el.textContent = el.dataset[lang]!;
@@ -115,20 +167,20 @@ const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
     document.dispatchEvent(new Event('unicorn-language'));
   }
 
-  let language = 'es';
-  try { if (localStorage.getItem('unicorn-language') === 'en') language = 'en'; } catch {}
-  translate(language);
+  translate(chosenLanguage ?? systemLanguage());
 
   langButton.onclick = () => {
-    language = document.documentElement.lang === 'es' ? 'en' : 'es';
-    try { localStorage.setItem('unicorn-language', language); } catch {}
-    translate(language);
+    chosenLanguage = document.documentElement.lang === 'es' ? 'en' : 'es';
+    try { localStorage.setItem('unicorn-language', chosenLanguage); } catch {}
+    writeSharedPref(chosenLanguage, chosenTheme);
+    translate(chosenLanguage);
   };
 
   themeButton.onclick = () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('unicorn-theme', next); } catch {}
+    chosenTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = chosenTheme;
+    try { localStorage.setItem('unicorn-theme', chosenTheme); } catch {}
+    writeSharedPref(chosenLanguage, chosenTheme);
     syncThemeControl();
   };
 
