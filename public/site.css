@@ -1,7 +1,7 @@
 /* Unicorn — aligned with unicorn-cloud palette, typography, and rhythm */
 :root {
   color-scheme: light dark;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: var(--font-sans);
   --gutter: clamp(18px, 4.5vw, 56px);
   --frame: 64rem;
@@ -882,6 +882,9 @@ p code {
   border-radius: inherit;
   background: var(--fill);
 }
+.score .score-96 { width: 96%; }
+.score .score-87 { width: 87%; }
+.score .score-74 { width: 74%; }
 .rankline small {
   color: var(--muted);
   font-family: ui-monospace, Consolas, monospace;
@@ -1084,7 +1087,9 @@ p code {
   animation: float 3.8s ease-in-out infinite;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
 }
+.terminal .example { width: 100%; }
 .term-prompt {
+  display: block;
   width: 100%;
   font-family: ui-monospace, Consolas, monospace;
   font-size: 13.5px;

@@ -1,6 +1,5 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Layout from '../layouts/Layout.astro';
 
 const overview = [
   {
@@ -95,21 +94,7 @@ const routes = [
   },
 ];
 ---
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>How it works · Unicorn</title>
-  <link rel="icon" href={import.meta.env.BASE_URL + 'unicorn.logo.png'}>
-  <script is:inline src={import.meta.env.BASE_URL + 'theme.js'}></script>
-  <link rel="stylesheet" href={import.meta.env.BASE_URL + 'site.css'}>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-<Header guide />
+<Layout title="How it works · Unicorn" guide>
 <main class="guide">
   <div class="guide-intro">
     <div>
@@ -147,25 +132,8 @@ const routes = [
     </div>
   </article>)}
 </main>
-<Footer />
-<script>
-  document.querySelectorAll('.example').forEach(example => {
-    const buttons = example.querySelectorAll('button');
-    const frames = example.querySelectorAll<HTMLElement>('.frame');
-    buttons.forEach((button, index) => button.onclick = () => {
-      buttons.forEach((item, n) => item.setAttribute('aria-pressed', String(index === n)));
-      frames.forEach((frame, n) => frame.hidden = index !== n);
-    });
-  });
-  function progress() {
-    const height = document.documentElement.scrollHeight - innerHeight;
-    document.getElementById('progress')!.style.width = (height ? scrollY / height * 100 : 0) + '%';
-  }
-  window.addEventListener('scroll', progress, { passive: true });
-  progress();
-</script>
-</body>
-</html>
+<script slot="after-footer" is:inline defer src={import.meta.env.BASE_URL + 'guide.js'}></script>
+</Layout>
 <style>
   .guide{background:var(--guide-bg);padding:clamp(6rem,10vw,8.5rem) max(var(--gutter),calc((100% - var(--frame))/2)) 9.5rem;color:var(--ink)}
   .guide-intro,article{display:grid;align-items:center;gap:clamp(2rem,5vw,4.5rem)}

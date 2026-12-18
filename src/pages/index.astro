@@ -1,28 +1,12 @@
 ---
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
+import Layout from "../layouts/Layout.astro";
 const managerAgents = [
   'Codex', 'Claude Code', 'GitHub Copilot', 'Cursor', 'OpenCode', 'Qoder CLI',
   'Gemini CLI', 'Antigravity', 'Qwen Code', 'Cline', 'Devin Local', 'DAEX',
   'Zed', 'Pi', 'MiniMax Code', 'Hermes Agent', 'OpenClaw',
 ];
 ---
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>Unicorn — A little magic</title>
-<link rel="icon" href={import.meta.env.BASE_URL + 'unicorn.logo.png'}>
-<script is:inline src={import.meta.env.BASE_URL + 'theme.js'}></script>
-<link rel="stylesheet" href={import.meta.env.BASE_URL + 'site.css'}>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-<Header />
+<Layout title="Unicorn — A little magic">
 <main class="cloud-field">
 <section class="hero" id="home">
 <div class="wrap">
@@ -160,7 +144,7 @@ const managerAgents = [
 <div class="rankline">
 <span data-es="Documentación oficial" data-en="Official documentation">Documentación oficial</span>
 <div class="score">
-<i style="width:96%">
+<i class="score-96">
 </i>
 </div>
 <small>0.96</small>
@@ -168,7 +152,7 @@ const managerAgents = [
 <div class="rankline">
 <span data-es="Fragmento de código" data-en="Code snippet">Fragmento de código</span>
 <div class="score">
-<i style="width:87%">
+<i class="score-87">
 </i>
 </div>
 <small>0.87</small>
@@ -176,7 +160,7 @@ const managerAgents = [
 <div class="rankline">
 <span data-es="Referencia alternativa" data-en="Alternative reference">Referencia alternativa</span>
 <div class="score">
-<i style="width:74%">
+<i class="score-74">
 </i>
 </div>
 <small>0.74</small>
@@ -331,8 +315,8 @@ const managerAgents = [
 </div>
 <img class="pixel-unicorn" src={import.meta.env.BASE_URL + 'unicorn.pet.png'} alt="">
 <p class="pet-aside" id="pet-aside"></p>
-<div class="example" style="width:100%">
-<code class="term-prompt" style="display:block">$ unicorn rg timeout crates/ --weight "connect"</code>
+<div class="example">
+<code class="term-prompt">$ unicorn rg timeout crates/ --weight "connect"</code>
 <div class="term-phrase">
 <pre>-- high relevance (7 of 168 matches in 39 files):
 [1] crates/unicorn-core/src/sources/net.rs:636-678 SourceClient::call
@@ -344,8 +328,8 @@ const managerAgents = [
 </div>
 <small class="example-note" data-es="Extracto de una búsqueda en Unicorn v0.5.16. Al priorizar connect, Unicorn omitió 33 archivos sin relación con la conexión." data-en="Excerpt from a search in Unicorn v0.5.16. Prioritizing connect let Unicorn skip 33 files unrelated to the connection.">Extracto de una búsqueda en Unicorn v0.5.16. Al priorizar connect, Unicorn omitió 33 archivos sin relación con la conexión.</small>
 </div>
-<div class="example" style="width:100%" hidden>
-<code class="term-prompt" style="display:block">$ unicorn web &quot;Astro build&quot;</code>
+<div class="example" hidden>
+<code class="term-prompt">$ unicorn web &quot;Astro build&quot;</code>
 <div class="term-phrase">
 <pre data-es="Astro genera el sitio estático en dist/.
 Fuente: docs.astro.build" data-en="Astro generates the static site in dist/.
@@ -353,8 +337,8 @@ Source: docs.astro.build">Astro genera el sitio estático en dist/.
 Fuente: docs.astro.build</pre>
 </div>
 </div>
-<div class="example" style="width:100%" hidden>
-<code class="term-prompt" style="display:block">$ unicorn recall "connect_timeout" --since 7d</code>
+<div class="example" hidden>
+<code class="term-prompt">$ unicorn recall "connect_timeout" --since 7d</code>
 <div class="term-phrase">
 <pre data-es="Conexiones web · Acordamos esperar hasta 3 segundos para conectar." data-en="Web connections · We agreed to wait up to 3 seconds to connect.">Conexiones web · Acordamos esperar hasta 3 segundos para conectar.</pre>
 </div>
@@ -371,7 +355,7 @@ Fuente: docs.astro.build</pre>
 </div>
 </section>
 </main>
-<Footer />
+<Fragment slot="after-footer">
 <dialog class="tech-dialog" id="native-info" aria-labelledby="native-info-title">
 <div class="tech-dialog-inner">
 <button class="tech-close" type="button" aria-label="Cerrar" data-close>×</button>
@@ -414,7 +398,6 @@ Fuente: docs.astro.build</pre>
 <p data-es="Sesiones Cloud es opcional y viene desactivado. Si lo activás, Unicorn puede enviar fragmentos de tus conversaciones a los proveedores que configuraste." data-en="Cloud Sessions is optional and off by default. If you turn it on, Unicorn may send excerpts from your conversations to the providers you’ve configured.">Sesiones Cloud es opcional y viene desactivado. Si lo activás, Unicorn puede enviar fragmentos de tus conversaciones a los proveedores que configuraste.</p>
 </div>
 </dialog>
-<script is:inline defer src={import.meta.env.BASE_URL + 'site.js'}>
-</script>
-</body>
-</html>
+<script is:inline defer src={import.meta.env.BASE_URL + 'site.js'}></script>
+</Fragment>
+</Layout>
