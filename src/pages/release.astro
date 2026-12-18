@@ -1,26 +1,11 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Layout from '../layouts/Layout.astro';
 const editions = [
   { lang: 'es', file: 'CHANGELOG.ES.md' },
   { lang: 'en', file: 'CHANGELOG.md' },
 ];
 ---
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>Release · Unicorn</title>
-  <link rel="icon" href={import.meta.env.BASE_URL + 'unicorn.logo.png'}>
-  <script is:inline src={import.meta.env.BASE_URL + 'theme.js'}></script>
-  <link rel="stylesheet" href={import.meta.env.BASE_URL + 'site.css'}>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-<Header homeOnly />
+<Layout title="Release · Unicorn" homeOnly connectSrc="https://raw.githubusercontent.com">
 <main class="release">
   <div class="sheet">
     <a class="back-home" href={import.meta.env.BASE_URL} data-es="← Inicio" data-en="← Home">← Inicio</a>
@@ -32,76 +17,8 @@ const editions = [
     </div>)}
   </div>
 </main>
-<Footer />
-</body>
-</html>
-<script>
-  import { parseChangelog } from '../changelog';
-
-  async function loadEdition() {
-    const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
-    const edition = document.querySelector<HTMLElement>(`.edition[lang="${lang}"]`)!;
-    if (edition.dataset.state) return;
-    edition.dataset.state = 'loading';
-    const entries = edition.querySelector<HTMLElement>('.entries')!;
-    entries.textContent = lang === 'es' ? 'Cargando historial…' : 'Loading release notes…';
-    try {
-      const url = `https://api.github.com/repos/quiro90/unicorn/contents/${edition.dataset.file}?ref=main`;
-      const response = await fetch(url, {
-        headers: { Accept: 'application/vnd.github.raw+json' },
-        cache: 'no-cache',
-      });
-      if (!response.ok) throw new Error(String(response.status));
-      const releases = parseChangelog(await response.text());
-      if (!releases.length) throw new Error('Empty changelog');
-      const dates = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' });
-      const articles = releases.map(({ version, date, notes, sections }) => {
-        const article = document.createElement('article');
-        const header = document.createElement('header');
-        const title = document.createElement('h2');
-        title.textContent = 'v' + version;
-        header.append(title);
-        if (date && Number.isFinite(Date.parse(date))) {
-          const time = document.createElement('time');
-          time.dateTime = date;
-          time.textContent = dates.format(new Date(date));
-          header.append(time);
-        }
-        const body = document.createElement('div');
-        for (const note of notes) {
-          const paragraph = document.createElement('p');
-          paragraph.innerHTML = note;
-          body.append(paragraph);
-        }
-        for (const group of sections) {
-          if (group.title) {
-            const heading = document.createElement('h3');
-            heading.textContent = group.title;
-            body.append(heading);
-          }
-          const list = document.createElement('ul');
-          for (const item of group.items) {
-            const li = document.createElement('li');
-            li.innerHTML = item;
-            list.append(li);
-          }
-          body.append(list);
-        }
-        article.append(header, body);
-        return article;
-      });
-      entries.replaceChildren(...articles);
-      edition.dataset.state = 'ready';
-    } catch {
-      delete edition.dataset.state;
-      entries.textContent = lang === 'es'
-        ? 'No se pudo cargar el historial. Podés leerlo en GitHub.'
-        : 'Could not load release notes. You can read them on GitHub.';
-    }
-  }
-  document.addEventListener('unicorn-language', loadEdition);
-  loadEdition();
-</script>
+<script slot="after-footer" is:inline defer src={import.meta.env.BASE_URL + 'release.js'}></script>
+</Layout>
 <style is:global>
   .release{background:var(--release-bg);padding:clamp(6.5rem,11vw,9.5rem) var(--gutter) 9rem;color:var(--ink)}
   .release .sheet{max-width:var(--frame);margin:auto}
