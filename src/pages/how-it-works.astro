@@ -19,7 +19,7 @@ const overview = [
 
 const routes = [
   {
-    id: 'codigo', name: ['Código', 'Code'], title: ['Qué recibe tu agente al buscar código.', 'What your agent gets from a code search.'],
+    id: 'code', name: ['Código', 'Code'], title: ['Qué recibe tu agente al buscar código.', 'What your agent gets from a code search.'],
     intro: ['Con rg o grep, el patrón determina qué líneas coinciden. Si el agente agrega --words o --weight, Unicorn puede acortar la respuesta y mostrar las coincidencias dentro de su función. Si los extractos ocupan más que las líneas originales, devuelve las líneas ordenadas.', 'With rg or grep, the pattern determines which lines match. When your agent adds --words or --weight, Unicorn can shorten the response and show matches inside their function. If the snippets take up more space than the original lines, it returns the ranked lines.'],
     cmd: 'unicorn rg timeout src/ --words "http client" --weight "src/net/"',
     steps: [
@@ -30,7 +30,7 @@ const routes = [
     note: ['Por defecto, Unicorn aplica los porcentajes cuando la salida supera los 600 tokens. El límite total se ajusta entre 600 y 5000 tokens. Podés cambiar estos valores en las opciones avanzadas de Unicorn Manager.', 'By default, Unicorn applies percentages when the original output exceeds 600 tokens. The combined limit scales between 600 and 5,000 tokens. You can change these settings in Unicorn Manager’s advanced options.'],
   },
   {
-    id: 'rutas', name: ['Rutas', 'Paths'], title: ['Primero, un mapa de la carpeta.', 'First, a map of the folder.'],
+    id: 'paths', name: ['Rutas', 'Paths'], title: ['Primero, un mapa de la carpeta.', 'First, a map of the folder.'],
     intro: ['Con ls, el agente explora la estructura de cualquier carpeta. El listado se obtiene de las entradas del sistema de archivos. Para elegir una ruta por su nombre o recorrer subcarpetas alcanza con esa información.', 'With ls, the agent explores the structure of any folder. The listing comes from filesystem entries. Those names and paths are enough to choose a file or explore a subfolder.'],
     cmd: 'unicorn ls src/',
     steps: [
@@ -40,7 +40,7 @@ const routes = [
     ],
   },
   {
-    id: 'documentos', name: ['Documentos', 'Documents'], title: ['Del documento al pasaje.', 'From document to passage.'],
+    id: 'documents', name: ['Documentos', 'Documents'], title: ['Del documento al pasaje.', 'From document to passage.'],
     intro: ['Unicorn convierte documentos de Office y OpenDocument a Markdown. Con cat, el agente recibe el texto completo hasta el límite de salida, de 5000 tokens por defecto. Si agrega --words, puede leer solo los pasajes relevantes.', 'Unicorn converts Office and OpenDocument files to Markdown. With cat, your agent gets the full text up to the output limit, which defaults to 5,000 tokens. Adding --words lets it focus on relevant passages.'],
     cmd: 'unicorn cat rollout.docx --words "rollback criteria"',
     steps: [
@@ -61,7 +61,7 @@ const routes = [
     ],
   },
   {
-    id: 'memoria', name: ['Memoria', 'Memory'], title: ['De una conversación a una nota.', 'From a conversation to a note.'],
+    id: 'memory', name: ['Memoria', 'Memory'], title: ['De una conversación a una nota.', 'From a conversation to a note.'],
     intro: ['Activá la memoria de sesiones en Unicorn Manager para que tus agentes puedan consultar las decisiones y los pendientes del proyecto en notas locales.', 'Enable session memory in Unicorn Manager so your agents can look up project decisions and pending tasks in local notes.'],
     note: ['Antes de procesar cada conversación, Unicorn oculta los datos sensibles que reconoce. Puede pasar por alto algunos secretos. Sesiones Cloud es opcional y viene desactivado. Si lo activás, Unicorn puede enviar fragmentos de tus conversaciones a los proveedores que configuraste.', 'Before processing each conversation, Unicorn masks the sensitive data it recognizes. It may miss some secrets. Cloud Sessions is optional and off by default. If you turn it on, Unicorn may send excerpts from your conversations to the providers you’ve configured.'],
     cmd: 'unicorn recall "rollout"',
@@ -72,7 +72,7 @@ const routes = [
     ],
   },
   {
-    id: 'agente', name: ['Integración', 'Integration'], title: ['Cómo se comunica con tu agente.', 'How Unicorn works with your agent.'],
+    id: 'agent', name: ['Integración', 'Integration'], title: ['Cómo se comunica con tu agente.', 'How Unicorn works with your agent.'],
     intro: ['Unicorn Manager instala una skill en cada cliente que elegís. Esta guía breve le indica al agente cuándo llamar a Unicorn. Un hook es una acción que el cliente ejecuta automáticamente al ocurrir un evento, como iniciar una sesión o pedir una herramienta.', 'Unicorn Manager installs a skill in each client you choose. This short guide tells the agent when to call Unicorn. A hook is an action the client runs automatically when an event occurs, such as starting a session or requesting a tool.'],
     note: ['Unicorn sigue siendo experimental. Cada cliente define sus propios eventos y el formato de sus respuestas. El conector de Unicorn se adapta a esas reglas, y algunos comandos pueden comportarse de forma distinta a la esperada según el cliente o su versión.', 'Unicorn is still experimental. Each client defines its own events and response format. Unicorn’s connector adapts to those rules, and some commands may behave differently than expected depending on the client or its version.'],
     cmd: 'unicorn rg timeout src/',
@@ -99,9 +99,14 @@ const routes = [
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cómo funciona · Unicorn</title>
-  <link rel="icon" href={import.meta.env.BASE_URL + 'unicorn.logo.png'}><link rel="stylesheet" href={import.meta.env.BASE_URL + 'site.css'}>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="light dark">
+  <title>How it works · Unicorn</title>
+  <link rel="icon" href={import.meta.env.BASE_URL + 'unicorn.logo.png'}>
+  <script is:inline src={import.meta.env.BASE_URL + 'theme.js'}></script>
+  <link rel="stylesheet" href={import.meta.env.BASE_URL + 'site.css'}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <Header guide />
@@ -162,38 +167,40 @@ const routes = [
 </body>
 </html>
 <style>
-  .guide{background:linear-gradient(150deg,#edf8f5,#f9f7fc 48%,#eaf2f8);padding:clamp(6rem,10vw,9rem) max(6vw,calc((100% - 1100px)/2)) 10rem;color:var(--ink)}
-  .guide-intro,article{display:grid;align-items:center;gap:clamp(2rem,5vw,5rem)}
-  .guide-intro{grid-template-columns:1fr auto;padding-bottom:4rem}
-  .guide-intro img{width:clamp(120px,19vw,240px);height:auto}
-  .guide-intro a{color:var(--deep);font-weight:700}
-  .ranking{padding-bottom:clamp(2rem,5vw,4rem)}
-  .ranking ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem 2.3rem;padding:0;list-style-position:inside}
-  .ranking li::marker{color:var(--deep);font-weight:700}
-  .ranking h3{display:inline;font:700 1.15rem Outfit,sans-serif}
-  .ranking li p{margin:.5rem 0 0}
-  .ranking p.note{max-width:85ch}
-  .guide h1,.guide h2{font-family:Outfit,sans-serif;letter-spacing:-.045em;line-height:1.05;margin:.4em 0 .3em}
-  .guide h1{font-size:clamp(3rem,6.5vw,5.8rem)}
-  .unicorn-accent{color:var(--mint)}
-  .guide h2{font-size:clamp(2.15rem,3.9vw,3.5rem)}
-  .guide p{font-size:1.04rem;line-height:1.65;color:#46575c;max-width:58ch}
+  .guide{background:var(--guide-bg);padding:clamp(6rem,10vw,8.5rem) max(var(--gutter),calc((100% - var(--frame))/2)) 9.5rem;color:var(--ink)}
+  .guide-intro,article{display:grid;align-items:center;gap:clamp(2rem,5vw,4.5rem)}
+  .guide-intro{grid-template-columns:1fr auto;padding-bottom:3.75rem}
+  .guide-intro img{width:clamp(120px,19vw,230px);height:auto}
+  .guide-intro > div > a{color:var(--fill);font-size:14px;font-weight:500;transition:opacity .15s}
+  .guide-intro > div > a:hover{opacity:.78}
+  .ranking{min-height:unset;display:block;overflow:visible;padding:0 0 clamp(2.25rem,5vw,4rem)}
+  .ranking ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem 2.2rem;padding:0;list-style-position:inside}
+  .ranking li::marker{color:var(--fill);font-weight:600}
+  .ranking h3{display:inline;font:600 1.08rem/1.3 var(--font-sans);letter-spacing:-.015em}
+  .ranking li p{margin:.5rem 0 0;font-size:.96rem}
+  .ranking p.note{max-width:78ch}
+  .guide h1,.guide h2{font-family:var(--font-sans);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:.35em 0 .3em;text-wrap:balance}
+  .guide h1{font-size:clamp(2.5rem,5.4vw,4.3rem)}
+  .unicorn-accent{color:var(--fill)}
+  .guide h2{font-size:clamp(1.85rem,3.3vw,2.75rem)}
+  .guide p{font-size:1rem;line-height:1.65;color:var(--muted);max-width:58ch}
   .route-links,.steps{display:flex;flex-wrap:wrap;gap:.5rem}
   .route-links{margin-top:1.5rem}
-  .route-links a,.steps button{border-radius:2rem;border:1px solid #bdcece;text-decoration:none;padding:.45rem .9rem;background:#ffffffbd}
-  article{grid-template-columns:4fr 5fr;border-top:1px solid #cbdadc;padding:clamp(3rem,6vw,5.5rem) 0;scroll-margin-top:65px}
-  .copy small,.frame small{font-weight:700;color:#526a71;letter-spacing:.07em}
-  .guide .note{border-left:3px solid #a4cfc6;padding-left:.9rem;font-size:.91rem}
-  .example{min-width:0;border:1px solid #cedadc;background:white;border-radius:1.4rem;overflow:hidden;box-shadow:0 14px 40px #173d4010}
-  .command{padding:1rem 1.4rem;background:#203738;color:#effcf7;overflow-wrap:anywhere}
-  .command span{color:#95d7c6}
-  .steps{padding:1.2rem 1.3rem .4rem}
-  .steps button{cursor:pointer;color:#384c50;font:inherit;font-size:.88rem;font-weight:700}
-  .steps b{font:normal .78rem monospace;margin-right:.15rem}
-  .steps button[aria-pressed=true]{background:#d0eae3;border-color:#82b3a6;color:#163d35}
-  .frame{padding:0 1.4rem 1.4rem;min-height:15rem}
+  .route-links a,.steps button{border-radius:10px;border:1px solid var(--line);text-decoration:none;padding:.45rem .85rem;background:var(--surface);color:var(--ink);font-size:.88rem;font-weight:500;transition:border-color .15s,background .15s,color .15s}
+  .route-links a:hover,.steps button:hover{border-color:var(--line-strong);background:var(--hover)}
+  article{grid-template-columns:4fr 5fr;border-top:1px solid var(--line);padding:clamp(3rem,6vw,5rem) 0;scroll-margin-top:76px}
+  .copy small,.frame small{font-weight:600;color:var(--muted);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .guide .note{border-left:2px solid var(--fill);padding-left:.9rem;font-size:.91rem}
+  .example{min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-soft)}
+  .command{padding:.95rem 1.25rem;background:var(--terminal-bg);color:var(--terminal-ink);font-size:.88rem;overflow-wrap:anywhere}
+  .command span{color:var(--terminal-accent)}
+  .steps{padding:1.1rem 1.2rem .4rem}
+  .steps button{cursor:pointer;color:var(--muted);font:inherit;font-size:.85rem;font-weight:500}
+  .steps b{font:500 .78rem ui-monospace,Consolas,monospace;margin-right:.2rem;font-variant-numeric:tabular-nums}
+  .steps button[aria-pressed=true]{background:var(--pill-active-bg);border-color:var(--pill-active-border);color:var(--pill-active-ink)}
+  .frame{padding:0 1.25rem 1.25rem;min-height:14.5rem}
   .frame small{font-size:.69rem;text-transform:uppercase}
-  pre{margin:.4rem 0 0;padding:1rem;border-radius:.7rem;background:#f1f6f5;color:#24403e;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;line-height:1.5;text-align:left}
-  @media(prefers-reduced-motion:no-preference){.frame:not([hidden]) pre{animation:arrive .28s ease-out}@keyframes arrive{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}}
-  @media(max-width:720px){article,.guide-intro{grid-template-columns:1fr}.guide-intro{position:relative}.guide-intro img{position:absolute;right:0;top:-2.1rem;width:70px}.guide h1{margin-top:.7em}.frame{min-height:0}}
+  pre{margin:.45rem 0 0;padding:.95rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--surface-soft);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem;line-height:1.55;text-align:left}
+  @media(prefers-reduced-motion:no-preference){.frame:not([hidden]) pre{animation:arrive .24s ease-out}@keyframes arrive{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}}
+  @media(max-width:720px){article,.guide-intro{grid-template-columns:1fr}.guide-intro{position:relative}.guide-intro img{position:absolute;right:0;top:-2rem;width:68px}.guide h1{margin-top:.7em}.frame{min-height:0}}
 </style>

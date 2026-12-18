@@ -73,16 +73,16 @@ function puff(cls, fill) {
   return `<div class="cloud-puff ${cls}"><svg viewBox="0 0 184 104"><path fill="${fill}" d="${puffShape}"/></svg></div>`;
 }
 const pairs = [
-  { size: '',     colors: ['#fff', '#fff'],       offset: .32, height: .51, opacity: .95 },
-  { size: 'tiny', colors: ['#e9e1f9', '#def6ef'], offset: .22, height: .82, opacity: .78 },
-  { size: 'mini', colors: ['#fff', '#fff'],       offset: .10, height: .66, opacity: .88 },
-  { size: 'tiny', colors: ['#f2ecfd', '#eafbf5'], offset: .43, height: .92, opacity: .68 },
+  { size: '',     colors: ['var(--puff-main)', 'var(--puff-main)'], offset: .32, height: .51, opacity: .95 },
+  { size: 'tiny', colors: ['var(--puff-a1)', 'var(--puff-a2)'],     offset: .22, height: .82, opacity: .78 },
+  { size: 'mini', colors: ['var(--puff-main)', 'var(--puff-main)'], offset: .10, height: .66, opacity: .88 },
+  { size: 'tiny', colors: ['var(--puff-b1)', 'var(--puff-b2)'],     offset: .43, height: .92, opacity: .68 },
 ];
 const boundaries = chapterElements.slice(1).map((section, i) => {
   const node = document.createElement('div');
   node.className = 'cloud-boundary';
   node.setAttribute('aria-hidden', 'true');
-  node.innerHTML = bank('back', i % 2 ? '#e9e5fb' : '#e1f7f1') + bank('front', '#fff') +
+  node.innerHTML = bank('back', i % 2 ? 'var(--cloud-back-b)' : 'var(--cloud-back-a)') + bank('front', 'var(--cloud-front)') +
     pairs.map(({ size, colors }) => puff(size, colors[0]) + puff(size, colors[1])).join('');
   section.before(node);
   const [back, front, ...puffs] = node.children;

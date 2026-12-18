@@ -9,20 +9,20 @@ const sections = [
   ['manager', 'Unicorn Manager', 'Unicorn Manager'],
   ['speed', 'Un toque de magia', 'A touch of magic'],
   ['demo', 'Conocé más', 'Learn more'],
-  ['/como-funciona/', 'Cómo funciona', 'How it works'],
-  ['involucrate', 'Involucrate', 'Get involved'],
+  ['/how-it-works/', 'Cómo funciona', 'How it works'],
+  ['get-involved', 'Involucrate', 'Get involved'],
 ];
 const { guide = false, homeOnly = false } = Astro.props;
 const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
   ['/', 'Volver al inicio', 'Back to home'],
-  ['#codigo', 'Buscar en código', 'Search code'],
-  ['#rutas', 'Explorar rutas', 'Explore paths'],
-  ['#documentos', 'Leer documentos', 'Read documents'],
+  ['#code', 'Buscar en código', 'Search code'],
+  ['#paths', 'Explorar rutas', 'Explore paths'],
+  ['#documents', 'Leer documentos', 'Read documents'],
   ['#web', 'Consultar la web', 'Search the web'],
-  ['#memoria', 'Consultar la memoria', 'Recall session notes'],
-  ['#agente', 'Integración con tu agente', 'Agent integration'],
+  ['#memory', 'Consultar la memoria', 'Recall session notes'],
+  ['#agent', 'Integración con tu agente', 'Agent integration'],
   ['#manager', 'Unicorn Manager', 'Unicorn Manager'],
-  ['#involucrate', 'Involucrate', 'Get involved'],
+  ['#get-involved', 'Involucrate', 'Get involved'],
 ] : sections.map(([id, es, en]) => [id.startsWith('/') ? id : '#' + id, es, en]);
 ---
 <div class="progress" id="progress">
@@ -32,12 +32,22 @@ const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
 <a href={import.meta.env.BASE_URL + '#home'} aria-label="Unicorn">
 <img src={import.meta.env.BASE_URL + 'unicorn.logo.png'} alt="">
 </a>
-<button id="menubtn" aria-expanded="false" aria-controls="menu">☰ &nbsp;<span data-es="Explorar" data-en="Explore">Explorar</span>
+<button id="menubtn" type="button" class="nav-control" aria-expanded="false" aria-controls="menu">
+<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+<span data-es="Explorar" data-en="Explore">Explorar</span>
 </button>
 </div>
 <div class="navright">
-<a class="nav-github" href="https://github.com/quiro90/unicorn"><span aria-hidden="true">☆</span> GitHub</a>
-<button id="lang">ES / EN</button>
+<a class="nav-control nav-github" href="https://github.com/quiro90/unicorn"><span aria-hidden="true">☆</span> GitHub</a>
+<button id="lang" type="button" class="nav-control lang-toggle" aria-label="Cambiar idioma a inglés" title="Cambiar a inglés">
+<span data-lang-part="es" class="active">ES</span>
+<span class="lang-sep" aria-hidden="true">/</span>
+<span data-lang-part="en">EN</span>
+</button>
+<button id="theme" type="button" class="nav-control theme-toggle" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
+<svg class="nav-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+<svg class="nav-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/></svg>
+</button>
 </div>
 <div class="menu" id="menu" hidden>
 {links.map(([href, es, en]) => <a href={href.startsWith('/') ? import.meta.env.BASE_URL + href.slice(1) : href} data-es={es} data-en={en}>{es}</a>)}
@@ -46,6 +56,10 @@ const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
 <script>
   const menu = document.getElementById('menu')!;
   const button = document.getElementById('menubtn')!;
+  const langButton = document.getElementById('lang')!;
+  const themeButton = document.getElementById('theme')!;
+  const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
   function openMenu(open: boolean) {
     menu.hidden = !open;
     button.setAttribute('aria-expanded', String(open));
@@ -57,19 +71,68 @@ const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !menu.hidden) { openMenu(false); button.focus(); }
   });
+
+  function currentTheme(): 'light' | 'dark' {
+    const chosen = document.documentElement.dataset.theme;
+    if (chosen === 'light' || chosen === 'dark') return chosen;
+    return darkMedia.matches ? 'dark' : 'light';
+  }
+
+  function syncThemeControl() {
+    const dark = currentTheme() === 'dark';
+    const isEs = document.documentElement.lang !== 'en';
+    themeButton.dataset.mode = dark ? 'dark' : 'light';
+    themeButton.setAttribute(
+      'aria-label',
+      dark
+        ? (isEs ? 'Cambiar a modo claro' : 'Switch to light mode')
+        : (isEs ? 'Cambiar a modo oscuro' : 'Switch to dark mode'),
+    );
+    themeButton.setAttribute(
+      'title',
+      dark
+        ? (isEs ? 'Modo claro' : 'Light mode')
+        : (isEs ? 'Modo oscuro' : 'Dark mode'),
+    );
+  }
+
+  function syncLangControl(lang: string) {
+    const isEs = lang !== 'en';
+    langButton.querySelectorAll<HTMLElement>('[data-lang-part]').forEach(part => {
+      part.classList.toggle('active', part.dataset.langPart === (isEs ? 'es' : 'en'));
+    });
+    langButton.setAttribute('aria-label', isEs ? 'Cambiar idioma a inglés' : 'Switch language to Spanish');
+    langButton.setAttribute('title', isEs ? 'Cambiar a inglés' : 'Switch to Spanish');
+  }
+
   function translate(lang: string) {
     document.documentElement.lang = lang;
     document.querySelectorAll<HTMLElement>('[data-es][data-en]').forEach(el => {
       el.textContent = el.dataset[lang]!;
     });
+    syncLangControl(lang);
+    syncThemeControl();
     document.dispatchEvent(new Event('unicorn-language'));
   }
+
   let language = 'es';
   try { if (localStorage.getItem('unicorn-language') === 'en') language = 'en'; } catch {}
   translate(language);
-  document.getElementById('lang')!.onclick = () => {
+
+  langButton.onclick = () => {
     language = document.documentElement.lang === 'es' ? 'en' : 'es';
     try { localStorage.setItem('unicorn-language', language); } catch {}
     translate(language);
   };
+
+  themeButton.onclick = () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('unicorn-theme', next); } catch {}
+    syncThemeControl();
+  };
+
+  darkMedia.addEventListener('change', () => {
+    if (!document.documentElement.dataset.theme) syncThemeControl();
+  });
 </script>

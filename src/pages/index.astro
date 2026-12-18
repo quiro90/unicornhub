@@ -12,12 +12,14 @@ const managerAgents = [
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Unicorn — A little magic</title>
 <link rel="icon" href={import.meta.env.BASE_URL + 'unicorn.logo.png'}>
+<script is:inline src={import.meta.env.BASE_URL + 'theme.js'}></script>
 <link rel="stylesheet" href={import.meta.env.BASE_URL + 'site.css'}>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <Header />
@@ -113,7 +115,7 @@ const managerAgents = [
       </div>
     </li>
   </ul>
-  <a class="guide-link" href={import.meta.env.BASE_URL + 'como-funciona/'} data-es="Descubrí cómo funciona →" data-en="See how it works →">Descubrí cómo funciona →</a>
+  <a class="guide-link" href={import.meta.env.BASE_URL + 'how-it-works/'} data-es="Descubrí cómo funciona →" data-en="See how it works →">Descubrí cómo funciona →</a>
 </div>
 </section>
 <section class="problem" id="problem">

@@ -6,9 +6,9 @@ const supportLinks = [...readme.matchAll(/href="(https:\/\/[^"]+)"/g)].map(match
 const paypal = supportLinks.find(url => url.hostname === 'www.paypal.com');
 const cafecito = supportLinks.find(url => url.hostname === 'cafecito.app');
 ---
-<footer id="involucrate">
+<footer id="get-involved">
 <svg class="footer-cloud" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-<path fill="#fff" d="M0 100 L0 64 C25 48 55 48 81 65 C92 32 132 19 169 38 C184 12 222 0 255 17 C280 27 291 42 299 56 C331 36 365 41 385 63 C403 24 451 17 485 39 C512 8 563 5 592 35 C606 48 614 54 618 67 C649 44 688 43 711 61 C736 26 778 16 812 39 C841 10 885 14 911 44 C931 36 965 40 984 65 C1010 34 1047 32 1072 49 C1090 19 1139 13 1169 39 C1191 11 1235 7 1265 33 C1280 46 1289 52 1291 66 C1324 42 1357 50 1376 65 C1398 43 1424 45 1440 57 L1440 100 Z"/>
+<path fill="var(--page)" d="M0 100 L0 64 C25 48 55 48 81 65 C92 32 132 19 169 38 C184 12 222 0 255 17 C280 27 291 42 299 56 C331 36 365 41 385 63 C403 24 451 17 485 39 C512 8 563 5 592 35 C606 48 614 54 618 67 C649 44 688 43 711 61 C736 26 778 16 812 39 C841 10 885 14 911 44 C931 36 965 40 984 65 C1010 34 1047 32 1072 49 C1090 19 1139 13 1169 39 C1191 11 1235 7 1265 33 C1280 46 1289 52 1291 66 C1324 42 1357 50 1376 65 C1398 43 1424 45 1440 57 L1440 100 Z"/>
 </svg>
 <div class="footer-columns">
   <div>
@@ -34,7 +34,7 @@ const cafecito = supportLinks.find(url => url.hostname === 'cafecito.app');
   <div>
     <h3 data-es="Material" data-en="Resources">Material</h3>
     <ul>
-      <li><a href={import.meta.env.BASE_URL + 'como-funciona/'} data-es="Cómo funciona" data-en="How it works">Cómo funciona</a></li>
+      <li><a href={import.meta.env.BASE_URL + 'how-it-works/'} data-es="Cómo funciona" data-en="How it works">Cómo funciona</a></li>
       <li><span data-es="Documentación" data-en="Documentation">Documentación</span> <small data-es="Próximamente" data-en="Coming soon">Próximamente</small></li>
       <li><a href={import.meta.env.BASE_URL + 'release/'}>Release</a></li>
       <li><a href="https://github.com/quiro90/unicorn" data-es="Código fuente" data-en="Source code">Código fuente</a></li>
