@@ -1,0 +1,290 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL;
+const managerAgents = [
+  'Codex', 'Claude Code', 'GitHub Copilot', 'Cursor', 'OpenCode', 'Qoder CLI',
+  'Gemini CLI', 'Antigravity', 'Qwen Code', 'Cline', 'Devin Local', 'DAEX',
+  'Zed', 'Pi', 'MiniMax Code', 'Hermes Agent', 'OpenClaw',
+];
+---
+<Layout title="Unicorn — Local & Open Source" page="unicorn">
+<main class="cloud-field">
+<section class="magic" id="unicorn-home">
+<svg class="rainbow" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-hidden="true">
+<g fill="none" stroke-width="24">
+<path d="M-100 510 Q600 -310 1300 510" stroke="#dfb4f2"/>
+<path d="M-100 540 Q600 -280 1300 540" stroke="#a3e2da"/>
+<path d="M-100 570 Q600 -250 1300 570" stroke="#fbe3a2"/>
+<path d="M-100 600 Q600 -220 1300 600" stroke="#f5b7cf"/>
+</g>
+</svg>
+<span class="spark s1" aria-hidden="true">✧</span>
+<span class="spark s2" aria-hidden="true">✦</span>
+<span class="spark s3" aria-hidden="true">✧</span>
+<div class="center reveal visible">
+  <img class="mascot-small" src={base + 'unicorn.pet.pc.png'} alt="">
+  <div class="kicker" data-es="Open source · Local · MIT" data-en="Open source · Local · MIT">Open source · Local · MIT</div>
+  <h2><span data-es="Unicorn para tus archivos," data-en="Unicorn for your files,">Unicorn para tus archivos,</span> <em data-es="100 % local." data-en="100% local.">100 % local.</em></h2>
+  <p class="intro">
+    <strong data-es="Un motor de búsqueda y contexto para agentes de IA." data-en="A search and context engine for AI agents.">Un motor de búsqueda y contexto para agentes de IA.</strong>{' '}
+    <span data-es="Le entrega a tu agente lo que importa de tu código y tus documentos para gastar menos tokens y menos turnos." data-en="It gives your agent what matters from your code and documents so it spends fewer tokens and fewer turns.">Le entrega a tu agente lo que importa de tu código y tus documentos para gastar menos tokens y menos turnos.</span>
+  </p>
+  <p class="intro-detail" data-es="Corre entero en tu equipo con modelos locales Blink. Sin LLM generativo, sin claves API y sin enviar tu código a internet." data-en="Runs entirely on your machine with local Blink models. No generative LLM, no API keys, and your code stays on your computer.">Corre entero en tu equipo con modelos locales Blink. Sin LLM generativo, sin claves API y sin enviar tu código a internet.</p>
+  <ul class="powers">
+    <li>
+      <svg class="search" viewBox="0 0 44 44" aria-hidden="true"><path d="M28 28l10 10M31 19a12 12 0 1 1-24 0 12 12 0 1 1 24 0M13 19a6 6 0 0 1 6-6"/></svg>
+      <div>
+        <h3 data-es="Las herramientas de siempre, ordenadas" data-en="The usual tools, ranked">Las herramientas de siempre, ordenadas</h3>
+        <p data-es="Tu agente usa rg, find o cat con las mismas opciones. Unicorn ejecuta la herramienta real y pone primero lo más relevante." data-en="Your agent runs rg, find or cat with the same flags. Unicorn runs the real tool and puts the most relevant results first.">Tu agente usa rg, find o cat con las mismas opciones. Unicorn ejecuta la herramienta real y pone primero lo más relevante.</p>
+      </div>
+    </li>
+    <li>
+      <svg class="sparkle" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 8h14l8 8v20H12zM26 8v8h8M17 22h10M17 28h10"/></svg>
+      <div>
+        <h3 data-es="Documentos y comprimidos" data-en="Documents and archives">Documentos y comprimidos</h3>
+        <p data-es="Lee Word, Excel, PowerPoint y LibreOffice como Markdown, y abre .zip, .7z y .tar.gz como carpetas sin extraer nada." data-en="Reads Word, Excel, PowerPoint and LibreOffice files as Markdown, and browses .zip, .7z and .tar.gz as folders without unpacking.">Lee Word, Excel, PowerPoint y LibreOffice como Markdown, y abre .zip, .7z y .tar.gz como carpetas sin extraer nada.</p>
+      </div>
+    </li>
+    <li>
+      <svg class="memory" viewBox="0 0 44 44" aria-hidden="true"><circle cx="13" cy="14" r="5"/><circle cx="31" cy="14" r="5"/><circle cx="22" cy="31" r="5"/><path d="M17.5 16.5 26.5 16.5M15.5 18.5 19.5 26.5M28.5 18.5 24.5 26.5"/></svg>
+      <div>
+        <h3 data-es="Relaciones de archivos" data-en="File relations">Relaciones de archivos</h3>
+        <p data-es="Aprende qué archivos cambian o se usan juntos en cada proyecto y sugiere cuáles revisar, sin guardar conversaciones." data-en="Learns which files change or are used together in each project and suggests which ones to check, without storing chats.">Aprende qué archivos cambian o se usan juntos en cada proyecto y sugiere cuáles revisar, sin guardar conversaciones.</p>
+      </div>
+    </li>
+    <li>
+      <svg class="globe" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 7 35 12v10c0 8-5.5 13.5-13 16-7.5-2.5-13-8-13-16V12zM17 22l3.5 3.5L28 18"/></svg>
+      <div>
+        <h3 data-es="Privado y sin configuración extra" data-en="Private, zero keys needed">Privado y sin configuración extra</h3>
+        <p data-es="Sin cuentas, sin claves API ni modelos generativos pesados. Solo se conecta a internet para bajar modelos o buscar actualizaciones." data-en="No accounts, no API keys and no heavy generative models. It only goes online when the Manager downloads models or checks updates.">Sin cuentas, sin claves API ni modelos generativos pesados. Solo se conecta a internet para bajar modelos o buscar actualizaciones.</p>
+      </div>
+    </li>
+  </ul>
+  <div class="buttons">
+    <a class="primary" href="https://github.com/quiro90/unicorn/releases">
+      <span data-es="Descargar" data-en="Download">Descargar</span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-6-6 6 6 6-6M5 21h14"/></svg>
+    </a>
+    <a class="secondary" href={base + 'how-it-works/'} data-es="Cómo funciona →" data-en="How it works →">Cómo funciona →</a>
+  </div>
+</div>
+</section>
+
+<section class="problem" id="problem">
+<div class="center reveal">
+  <div class="kicker" data-es="01 · La diferencia" data-en="01 · The difference">01 · La diferencia</div>
+  <h2><span data-es="Tu IA es brillante." data-en="Your AI is brilliant.">Tu IA es brillante.</span><br><em data-es="Dale menos ruido." data-en="Give it less noise.">Dale menos ruido.</em></h2>
+  <p class="question" data-es="¿Dónde se configura el tiempo de espera de la API?" data-en="Where do we set the API timeout?">¿Dónde se configura el tiempo de espera de la API?</p>
+  <div class="comparison">
+    <div class="panel before">
+      <h3 data-es="Sin Unicorn" data-en="Without Unicorn">Sin Unicorn</h3>
+      <div class="bubble" data-es="Encontré 18 archivos relacionados." data-en="I found 18 related files.">Encontré 18 archivos relacionados.</div>
+      <div class="bubble" data-es="Voy a revisar los primeros 3…" data-en="I’ll check the first 3…">Voy a revisar los primeros 3…</div>
+      <div class="bubble bad" data-es="Acá solo hay pruebas. ¿Dónde estará la configuración? Voy a abrir 3 más…" data-en="These are just tests. Where’s the setting? I’ll open 3 more…">Acá solo hay pruebas. ¿Dónde estará la configuración? Voy a abrir 3 más…</div>
+    </div>
+    <div class="panel after">
+      <h3><span aria-hidden="true">✦ </span><span data-es="Con Unicorn" data-en="With Unicorn">Con Unicorn</span></h3>
+      <div class="bubble" data-es="Busqué timeout con --words &quot;api config&quot;. Encontré coincidencias en 18 archivos." data-en="I searched for timeout with --words &quot;api config&quot;. I found matches in 18 files.">Busqué timeout con --words "api config". Encontré coincidencias en 18 archivos.</div>
+      <div class="bubble" data-es="Unicorn dejó afuera 10 archivos sin relación y ordenó los otros 8." data-en="Unicorn left out 10 unrelated files and ranked the other 8.">Unicorn dejó afuera 10 archivos sin relación y ordenó los otros 8.</div>
+      <div class="bubble good" data-es="¡Con los primeros 2 me alcanzó! El tiempo de espera se define en config.ts." data-en="The first 2 were enough! The timeout is set in config.ts.">¡Con los primeros 2 me alcanzó! El tiempo de espera se define en config.ts.</div>
+    </div>
+  </div>
+  <small data-es="Ejemplo ilustrativo de cómo un agente busca y responde." data-en="Illustration of how an agent searches and responds.">Ejemplo ilustrativo de cómo un agente busca y responde.</small>
+</div>
+</section>
+
+<section class="hooks" id="search">
+<div class="wrap reveal">
+<div>
+<div class="kicker" data-es="02 · Búsqueda inteligente" data-en="02 · Smart search">02 · Búsqueda inteligente</div>
+<h2>
+<span data-es="Más relevancia," data-en="More relevance,">Más relevancia,</span> <em data-es="menos ruido." data-en="less noise.">menos ruido.</em>
+</h2>
+<p data-es="Tu agente usa --words para indicar qué busca y --weight para priorizar una ruta o un término. Con cualquiera de las dos opciones, Unicorn selecciona los fragmentos más útiles y adapta el tamaño de la salida." data-en="Your agent uses --words to describe what it’s looking for and --weight to prioritize a path or term. With either option, Unicorn picks the most useful snippets and adapts the output size.">Tu agente usa --words para indicar qué busca y --weight para priorizar una ruta o un término. Con cualquiera de las dos opciones, Unicorn selecciona los fragmentos más útiles y adapta el tamaño de la salida.</p>
+<p data-es="También lee definiciones por nombre (archivo#nombre), documentos de oficina como Markdown y archivos comprimidos sin extraerlos." data-en="It also reads definitions by name (file#name), converts office documents to Markdown, and inspects archives without unpacking them.">También lee definiciones por nombre (archivo#nombre), documentos de oficina como Markdown y archivos comprimidos sin extraerlos.</p>
+<p data-es="Unicorn no oculta automáticamente archivos .env, claves ni certificados; los permisos siempre son los de tu agente." data-en="Unicorn does not automatically hide .env files, keys or certificates; permissions always belong to your agent.">Unicorn no oculta automáticamente archivos .env, claves ni certificados; los permisos siempre son los de tu agente.</p>
+<button type="button" class="tech-trigger" aria-haspopup="dialog" aria-controls="native-info" data-dialog="native-info"><span data-es="Cómo se integra con tus comandos" data-en="How it works with your commands">Cómo se integra con tus comandos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></button>
+</div>
+<div class="panel">
+<div class="panelhead">
+<span class="badge" data-es="✦ Relevancia" data-en="✦ Relevance">✦ Relevancia</span>
+<small data-es="Ejemplo ilustrativo" data-en="Illustrative example">Ejemplo ilustrativo</small>
+</div>
+<div class="rankline">
+<span data-es="Definición principal" data-en="Main definition">Definición principal</span>
+<div class="score"><i class="score-96"></i></div>
+<small>0.96</small>
+</div>
+<div class="rankline">
+<span data-es="Configuración relacionada" data-en="Related config">Configuración relacionada</span>
+<div class="score"><i class="score-87"></i></div>
+<small>0.87</small>
+</div>
+<div class="rankline">
+<span data-es="Referencia secundaria" data-en="Secondary reference">Referencia secundaria</span>
+<div class="score"><i class="score-74"></i></div>
+<small>0.74</small>
+</div>
+<div class="rankline discard">
+<span data-es="Archivo de prueba sin relación" data-en="Unrelated test file">Archivo de prueba sin relación</span>
+<small>✕</small>
+</div>
+<div class="rankline discard">
+<span data-es="Resultado ya mostrado recién" data-en="Already shown recently">Resultado ya mostrado recién</span>
+<small>↓</small>
+</div>
+</div>
+</div>
+</section>
+
+<section class="world" id="relations">
+<div class="wrap reveal">
+<div>
+<div class="kicker" data-es="03 · Relaciones de archivos" data-en="03 · File relations">03 · Relaciones de archivos</div>
+<h2><span data-es="Sabe qué archivos" data-en="Knows which files">Sabe qué archivos</span> <em data-es="van juntos." data-en="move together.">van juntos.</em></h2>
+<p data-es="A partir del historial de Git, tus búsquedas y las ediciones de tus agentes, Unicorn aprende qué rutas suelen tocarse juntas en cada proyecto y las sugiere al pie con -- often used with:." data-en="From Git history, searches and edits, Unicorn learns which paths are usually touched together in each project and suggests them under -- often used with:.">A partir del historial de Git, tus búsquedas y las ediciones de tus agentes, Unicorn aprende qué rutas suelen tocarse juntas en cada proyecto y las sugiere al pie con -- often used with:.</p>
+<p data-es="Además recuerda brevemente qué archivos acaba de ver el agente para no repetirle lo mismo en la siguiente búsqueda. No usa LLM ni guarda texto de conversaciones: solo rutas relativas, puntajes y huellas locales." data-en="It also keeps brief track of files the agent just saw so the next search shows fresh matches first. No LLM and no conversation text stored—only relative paths, scores and local hashes.">Además recuerda brevemente qué archivos acaba de ver el agente para no repetirle lo mismo en la siguiente búsqueda. No usa LLM ni guarda texto de conversaciones: solo rutas relativas, puntajes y huellas locales.</p>
+</div>
+<div class="memory-scene">
+  <img class="illustration" src={base + 'unicorn.pet.runner.png'} alt="">
+  <div class="memory-note">
+    <strong>-- often used with:</strong>
+    <span>src/config/mod.rs · src/memory/store.rs</span>
+  </div>
+  <div class="memory-note">
+    <strong data-es="Memoria corta" data-en="Short-term memory">Memoria corta</strong>
+    <span data-es="2 archivos ya mostrados hace 40 s → movidos al final para mostrar resultados nuevos primero." data-en="2 files already shown 40 s ago → moved last so fresh results appear first.">2 archivos ya mostrados hace 40 s → movidos al final para mostrar resultados nuevos primero.</span>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="manager" id="manager">
+  <div class="manager-content reveal">
+    <div class="wrap">
+      <div>
+        <div class="kicker" data-es="04 · Configuración" data-en="04 · Setup">04 · Configuración</div>
+        <h2><span data-es="Todo desde" data-en="Manage it all with">Todo desde</span> <em>Unicorn Manager.</em></h2>
+        <p data-es="Elegí qué agentes conectar, mirá tus estadísticas locales, administrá las relaciones de archivos, ajustá límites y actualizá o desinstalá desde un solo lugar." data-en="Choose which agents to connect, view local stats, manage file relations, tweak limits, and update or uninstall from one place.">Elegí qué agentes conectar, mirá tus estadísticas locales, administrá las relaciones de archivos, ajustá límites y actualizá o desinstalá desde un solo lugar.</p>
+        <p data-es="Todo se instala en ~/.unicorn sin permisos de administrador. Una vez configurado, Unicorn funciona aunque cierres el Manager." data-en="Everything installs under ~/.unicorn with no admin rights. Once configured, Unicorn keeps working even when the Manager is closed.">Todo se instala en ~/.unicorn sin permisos de administrador. Una vez configurado, Unicorn funciona aunque cierres el Manager.</p>
+      </div>
+      <div class="manager-window" aria-hidden="true">
+        <div class="manager-titlebar"><img src={base + 'unicorn.logo.png'} alt="" width="34" height="34"> Unicorn Manager <span>···</span></div>
+        <div class="manager-pane">
+          <div class="manager-rail"><i></i><i></i><i></i></div>
+          <div class="manager-settings">
+            <strong data-es="Mis agentes" data-en="My agents">Mis agentes</strong>
+            <div>Codex <i class="manager-switch enabled"></i></div>
+            <div>Claude Code <i class="manager-switch enabled"></i></div>
+            <div>Gemini CLI <i class="manager-switch"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="manager-compat">
+      <h3 data-es="Agentes compatibles" data-en="Supported agents">Agentes compatibles</h3>
+      <ul>{managerAgents.map(agent => <li>{agent}</li>)}</ul>
+      <p data-es="Y la lista sigue creciendo…" data-en="And the list keeps growing…">Y la lista sigue creciendo…</p>
+    </div>
+  </div>
+</section>
+
+<section class="speed" id="speed">
+<div class="wrap reveal">
+<div>
+<div class="kicker" data-es="05 · Un toque de magia" data-en="05 · A touch of magic">05 · Un toque de magia</div>
+<h2 data-es="Búsquedas en segundos." data-en="Search results in seconds.">Búsquedas en segundos.</h2>
+<p data-es="Unicorn combina búsqueda léxica (BM25F) con dos modelos livianos de embeddings locales Blink —uno para código y otro multilingüe para texto y documentos— y fusiona ambos rankings." data-en="Unicorn combines lexical search (BM25F) with two lightweight local Blink embedding models—one for code and one multilingual for prose and documents—and merges both rankings.">Unicorn combina búsqueda léxica (BM25F) con dos modelos livianos de embeddings locales Blink —uno para código y otro multilingüe para texto y documentos— y fusiona ambos rankings.</p>
+<p data-es="Al no ejecutar ningún modelo generativo local, responde rápido, ocupa poco espacio y descarga los modelos de la memoria cuando dejás de buscar." data-en="Because it runs no local generative LLM, it stays fast, light on disk, and unloads the embedding models automatically after idle time.">Al no ejecutar ningún modelo generativo local, responde rápido, ocupa poco espacio y descarga los modelos de la memoria cuando dejás de buscar.</p>
+</div>
+<img class="illustration" src={base + 'unicorn.pet.magic.png'} alt="">
+</div>
+</section>
+
+<section class="download" id="demo">
+<div class="center reveal">
+<h2>
+<span data-es="Probalo en tus proyectos." data-en="Try it on your projects.">Probalo en tus proyectos.</span>
+</h2>
+<div class="terminal-wrap terminal">
+<div class="terminal-head">
+<i class="term-dot"></i>
+<i class="term-dot"></i>
+<i class="term-dot"></i>
+<span class="terminal-title">UNICORN</span>
+</div>
+<div class="terminal-body">
+<div class="tabs">
+<button data-example="0" aria-pressed="true">
+<span data-es="Código" data-en="Code">Código</span>
+</button>
+<button data-example="1" aria-pressed="false">
+<span data-es="Documentos" data-en="Documents">Documentos</span>
+</button>
+<button data-example="2" aria-pressed="false">
+<span data-es="Relaciones" data-en="Relations">Relaciones</span>
+</button>
+</div>
+<img class="pixel-unicorn" src={base + 'unicorn.pet.png'} alt="">
+<p class="pet-aside" id="pet-aside"></p>
+<div class="example">
+<code class="term-prompt">$ unicorn rg timeout crates/ --weight "connect"</code>
+<div class="term-phrase">
+<pre>-- high relevance (7 of 168 matches in 39 files):
+[1] crates/unicorn-core/src/sources/net.rs:636-678 SourceClient::call
+…
+648:            Some(self.policy.connect_timeout),
+…
+-- omitted 33 files with no relation to --weight</pre>
+</div>
+<small class="example-note" data-es="Al priorizar connect, Unicorn omitió 33 archivos sin relación con la conexión." data-en="Prioritizing connect let Unicorn skip 33 files unrelated to the connection.">Al priorizar connect, Unicorn omitió 33 archivos sin relación con la conexión.</small>
+</div>
+<div class="example" hidden>
+<code class="term-prompt">$ unicorn cat backup.zip/docs/rollout.docx --words "rollback criteria"</code>
+<div class="term-phrase">
+<pre>## Rollback criteria
+| Signal | Threshold |
+| Errors | &gt; 5% for two minutes |</pre>
+</div>
+<small class="example-note" data-es="Lee documentos Office/LibreOffice como Markdown, incluso dentro de archivos comprimidos." data-en="Reads Office and LibreOffice documents as Markdown, even inside compressed archives.">Lee documentos Office/LibreOffice como Markdown, incluso dentro de archivos comprimidos.</small>
+</div>
+<div class="example" hidden>
+<code class="term-prompt">$ unicorn rg relations_mb crates/ --words "space limit forget"</code>
+<div class="term-phrase">
+<pre>-- high relevance (3 of 15 matches in 5 files):
+[1] crates/unicorn-core/src/config/mod.rs:135-140 Memory::default
+137:            relations_mb: 300,
+-- often used with: crates/unicorn-core/src/memory/store.rs</pre>
+</div>
+<small class="example-note" data-es="Sugiere archivos relacionados según el uso y el historial de Git del proyecto." data-en="Suggests related files learned from project usage and Git history.">Sugiere archivos relacionados según el uso y el historial de Git del proyecto.</small>
+</div>
+</div>
+</div>
+<div class="buttons download-actions">
+  <a class="primary" href="https://github.com/quiro90/unicorn/releases">
+    <span data-es="Descargar" data-en="Download">Descargar</span>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-6-6 6 6 6-6M5 21h14"/></svg>
+  </a>
+  <a class="secondary" href={base + 'how-it-works/'} data-es="Cómo funciona →" data-en="How it works →">Cómo funciona →</a>
+</div>
+</div>
+</section>
+</main>
+<Fragment slot="after-footer">
+<dialog class="tech-dialog" id="native-info" aria-labelledby="native-info-title">
+<div class="tech-dialog-inner">
+<button class="tech-close" type="button" aria-label="Cerrar" data-close>×</button>
+<div class="tech-symbol">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3" y="5" width="18" height="14" rx="3"/>
+<path d="m7 9 3 3-3 3m6 0h4"/>
+</svg>
+</div>
+<h3 id="native-info-title" data-es="Comandos nativos · Sin complicaciones" data-en="Native commands · No extra complexity">Comandos nativos · Sin complicaciones</h3>
+<p data-es="En clientes compatibles, un hook puede convertir rg en unicorn rg y conservar los argumentos. Sin --words ni --weight, Unicorn reordena las líneas hasta el límite de salida. También puede sugerir archivos y definiciones relacionados." data-en="In supported clients, a hook can turn rg into unicorn rg and keep its arguments. Without --words or --weight, Unicorn reorders matching lines up to the output limit. It can also suggest related files and definitions.">En clientes compatibles, un hook puede convertir rg en unicorn rg y conservar los argumentos. Sin --words ni --weight, Unicorn reordena las líneas hasta el límite de salida. También puede sugerir archivos y definiciones relacionados.</p>
+<p data-es="Con o sin hook, la guía que instala Unicorn Manager le enseña al agente a usar --words y --weight cuando necesita acotar los resultados." data-en="With or without a hook, the guide installed by Unicorn Manager teaches your agent to use --words and --weight to narrow down results.">Con o sin hook, la guía que instala Unicorn Manager le enseña al agente a usar --words y --weight cuando necesita acotar los resultados.</p>
+</div>
+</dialog>
+<script is:inline defer src={base + 'site.js'}></script>
+</Fragment>
+</Layout>

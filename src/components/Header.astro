@@ -1,41 +1,83 @@
 ---
-const sections = [
-  ['home', 'Inicio', 'Home'],
-  ['magic', 'Conocé Unicorn', 'Meet Unicorn'],
-  ['problem', 'Con y sin Unicorn', 'With and without Unicorn'],
-  ['hooks', 'Búsqueda inteligente', 'Smart search'],
-  ['choice', 'Búsqueda web', 'Web search'],
-  ['memory', 'Memoria entre agentes', 'Memory across agents'],
-  ['manager', 'Unicorn Manager', 'Unicorn Manager'],
-  ['speed', 'Un toque de magia', 'A touch of magic'],
-  ['demo', 'Conocé más', 'Learn more'],
-  ['/how-it-works/', 'Cómo funciona', 'How it works'],
-  ['get-involved', 'Involucrate', 'Get involved'],
-];
-const { guide = false, homeOnly = false } = Astro.props;
-const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
-  ['/', 'Volver al inicio', 'Back to home'],
-  ['#code', 'Buscar en código', 'Search code'],
-  ['#paths', 'Explorar rutas', 'Explore paths'],
-  ['#documents', 'Leer documentos', 'Read documents'],
-  ['#web', 'Consultar la web', 'Search the web'],
-  ['#memory', 'Consultar la memoria', 'Recall session notes'],
-  ['#agent', 'Integración con tu agente', 'Agent integration'],
-  ['#manager', 'Unicorn Manager', 'Unicorn Manager'],
-  ['#get-involved', 'Involucrate', 'Get involved'],
-] : sections.map(([id, es, en]) => [id.startsWith('/') ? id : '#' + id, es, en]);
+import type { PageKind } from '../layouts/Layout.astro';
+
+interface Props {
+  page?: PageKind;
+}
+
+const { page = 'home' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const menuByPage: Record<PageKind, [string, string, string][]> = {
+  home: [
+    ['#home', 'Inicio', 'Home'],
+    ['#story', 'La historia', 'The story'],
+    ['/unicorn/', 'Unicorn (Local)', 'Unicorn (Local)'],
+    ['/cloud/', 'Unicorn Cloud (MCP)', 'Unicorn Cloud (MCP)'],
+    ['#get-involved', 'Soporte y comunidad', 'Support & community'],
+  ],
+  unicorn: [
+    ['/', 'Inicio', 'Home'],
+    ['#unicorn-home', 'Unicorn', 'Unicorn'],
+    ['#problem', 'Con y sin Unicorn', 'With and without Unicorn'],
+    ['#search', 'Búsqueda inteligente', 'Smart search'],
+    ['#relations', 'Relaciones de archivos', 'File relations'],
+    ['#manager', 'Unicorn Manager', 'Unicorn Manager'],
+    ['#speed', 'Un toque de magia', 'A touch of magic'],
+    ['#demo', 'Ejemplos', 'Examples'],
+    ['/how-it-works/', 'Cómo funciona', 'How it works'],
+    ['/release/', 'Release', 'Release'],
+  ],
+  cloud: [
+    ['/', 'Inicio', 'Home'],
+    ['#cloud-home', 'Unicorn Cloud', 'Unicorn Cloud'],
+    ['#cloud-memory', 'Memoria compartida', 'Shared memory'],
+    ['#cloud-control', 'Control y seguridad', 'Control & safety'],
+    ['#cloud-how', 'Cómo se conecta', 'How it connects'],
+    ['/cloud/how-it-works/', 'Cómo funciona', 'How it works'],
+  ],
+  'unicorn-guide': [
+    ['/', 'Inicio', 'Home'],
+    ['/unicorn/', 'Volver a Unicorn', 'Back to Unicorn'],
+    ['#code', 'Buscar en código', 'Search code'],
+    ['#paths', 'Explorar rutas', 'Explore paths'],
+    ['#documents', 'Leer documentos', 'Read documents'],
+    ['#relations', 'Relaciones de archivos', 'File relations'],
+    ['#agent', 'Integración con tu agente', 'Agent integration'],
+    ['#manager', 'Unicorn Manager', 'Unicorn Manager'],
+  ],
+  'cloud-guide': [
+    ['/', 'Inicio', 'Home'],
+    ['/cloud/', 'Volver a Unicorn Cloud', 'Back to Unicorn Cloud'],
+    ['#memory', 'Memoria en bloques', 'Block memory'],
+    ['#mcp', 'Modo manual y automático', 'Manual and automatic mode'],
+    ['#access', 'Acceso, cupos y privacidad', 'Access, quotas and privacy'],
+  ],
+  release: [
+    ['/', 'Inicio', 'Home'],
+    ['/unicorn/', 'Unicorn', 'Unicorn'],
+    ['/cloud/', 'Unicorn Cloud', 'Unicorn Cloud'],
+    ['/how-it-works/', 'Cómo funciona', 'How it works'],
+  ],
+};
+
+const links = menuByPage[page];
+const isUnicorn = page === 'unicorn' || page === 'unicorn-guide' || page === 'release';
+const isCloud = page === 'cloud' || page === 'cloud-guide';
 ---
 <div class="progress" id="progress">
 </div>
 <nav>
 <div class="brand">
-<a href={import.meta.env.BASE_URL + '#home'} aria-label="Unicorn">
-<img src={import.meta.env.BASE_URL + 'unicorn.logo.png'} alt="">
+<a href={base} aria-label="Unicorn">
+<img src={base + 'unicorn.logo.png'} alt="">
 </a>
 <button id="menubtn" type="button" class="nav-control" aria-expanded="false" aria-controls="menu">
 <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-<span data-es="Explorar" data-en="Explore">Explorar</span>
+<span class="nav-explore-label" data-es="Explorar" data-en="Explore">Explorar</span>
 </button>
+<a class="nav-control nav-product" href={base + 'unicorn/'} aria-current={isUnicorn ? 'page' : undefined}>Unicorn</a>
+<a class="nav-control nav-product" href={base + 'cloud/'} aria-current={isCloud ? 'page' : undefined}>Unicorn Cloud</a>
 </div>
 <div class="navright">
 <a class="nav-control nav-github" href="https://github.com/quiro90/unicorn"><span aria-hidden="true">☆</span> GitHub</a>
@@ -50,7 +92,7 @@ const links = homeOnly ? [['/', 'Inicio', 'Home']] : guide ? [
 </button>
 </div>
 <div class="menu" id="menu" hidden>
-{links.map(([href, es, en]) => <a href={href.startsWith('/') ? import.meta.env.BASE_URL + href.slice(1) : href} data-es={es} data-en={en}>{es}</a>)}
+{links.map(([href, es, en]) => <a href={href.startsWith('/') ? base + href.slice(1) : href} data-es={es} data-en={en}>{es}</a>)}
 </div>
 </nav>
-<script is:inline defer src={import.meta.env.BASE_URL + 'header.js'}></script>
+<script is:inline defer src={base + 'header.js'}></script>

@@ -3,14 +3,18 @@ import '@fontsource-variable/plus-jakarta-sans';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+export type PageKind = 'home' | 'unicorn' | 'cloud' | 'unicorn-guide' | 'cloud-guide' | 'release';
+
 interface Props {
   title: string;
+  page?: PageKind;
   guide?: boolean;
   homeOnly?: boolean;
   connectSrc?: string;
 }
 
-const { title, guide = false, homeOnly = false, connectSrc = "'none'" } = Astro.props;
+const { title, page, guide = false, homeOnly = false, connectSrc = "'none'" } = Astro.props;
+const resolvedPage: PageKind = page ?? (homeOnly ? 'release' : guide ? 'unicorn-guide' : 'home');
 const base = import.meta.env.BASE_URL;
 const csp = [
   "default-src 'none'",
@@ -38,7 +42,7 @@ const csp = [
   <link rel="stylesheet" href={base + 'site.css'}>
 </head>
 <body>
-  <Header guide={guide} homeOnly={homeOnly} />
+  <Header page={resolvedPage} />
   <slot />
   <Footer />
   <slot name="after-footer" />

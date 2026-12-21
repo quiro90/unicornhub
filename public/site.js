@@ -33,12 +33,14 @@ const petPhrases = {
 const petAside = document.getElementById('pet-aside');
 let phraseIndex = Math.floor(Math.random() * petPhrases.es.length);
 function showPetPhrase() {
-  petAside.textContent = petPhrases[lang][phraseIndex];
+  if (petAside) petAside.textContent = petPhrases[lang][phraseIndex];
 }
-setInterval(() => {
-  phraseIndex = (phraseIndex + 1) % petPhrases.es.length;
-  showPetPhrase();
-}, 90_000);
+if (petAside) {
+  setInterval(() => {
+    phraseIndex = (phraseIndex + 1) % petPhrases.es.length;
+    showPetPhrase();
+  }, 90_000);
+}
 
 let lang = document.documentElement.lang;
 function syncLanguage() {
@@ -103,7 +105,9 @@ function measure(scroll) {
     boundary.top = boundary.section.getBoundingClientRect().top + scroll;
   }
   // SVG has no offsetTop. Read its CSS inset without the current parallax transform.
-  rainbowTop = boundaries[0].top + parseFloat(getComputedStyle(rainbow).top);
+  if (rainbow && rainbow.parentElement) {
+    rainbowTop = rainbow.parentElement.getBoundingClientRect().top + scroll + parseFloat(getComputedStyle(rainbow).top);
+  }
   needsMeasure = false;
 }
 
@@ -146,11 +150,13 @@ function renderScroll() {
   if (needsMeasure) measure(scroll);
   progressBar.style.transform = `scaleX(${maxScroll > 0 ? clamp(scroll / maxScroll) : 0})`;
   if (reduced.matches) {
-    rainbow.style.translate = '';
+    if (rainbow) rainbow.style.translate = '';
     return;
   }
-  const offset = clamp((rainbowTop - scroll - height / 3) * .06, -35, 35);
-  rainbow.style.translate = `0 ${offset}px`;
+  if (rainbow) {
+    const offset = clamp((rainbowTop - scroll - height / 3) * .06, -35, 35);
+    rainbow.style.translate = `0 ${offset}px`;
+  }
   for (const boundary of boundaries) updateClouds(boundary, boundary.top - scroll);
 }
 
@@ -182,6 +188,7 @@ buttons.forEach((button, index) => button.addEventListener('click', () => {
 
 document.querySelectorAll('[data-dialog]').forEach(trigger => {
   const dialog = document.getElementById(trigger.dataset.dialog);
+  if (!dialog) return;
   const close = dialog.querySelector('[data-close]');
   trigger.addEventListener('click', () => {
     close.setAttribute('aria-label', lang === 'es' ? 'Cerrar' : 'Close');
