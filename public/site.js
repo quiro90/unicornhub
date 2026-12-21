@@ -199,3 +199,31 @@ document.querySelectorAll('[data-dialog]').forEach(trigger => {
     if (event.target === dialog) dialog.close();
   });
 });
+
+document.querySelectorAll('[data-copy]').forEach(button => {
+  let resetTimer;
+  button.addEventListener('click', async () => {
+    const text = button.dataset.copy;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); } catch {}
+      area.remove();
+    }
+    const isEs = document.documentElement.lang !== 'en';
+    button.textContent = isEs ? (button.dataset.copiedEs ?? 'Copiado') : (button.dataset.copiedEn ?? 'Copied');
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      const currentEs = document.documentElement.lang !== 'en';
+      button.textContent = currentEs ? button.dataset.es : button.dataset.en;
+    }, 1800);
+  });
+});

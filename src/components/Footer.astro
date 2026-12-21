@@ -43,8 +43,12 @@ const base = import.meta.env.BASE_URL;
     <h3 data-es="Material Unicorn Cloud" data-en="Unicorn Cloud resources">Material Unicorn Cloud</h3>
     <ul>
       <li><a href={base + 'cloud/how-it-works/'} data-es="Cómo funciona" data-en="How it works">Cómo funciona</a></li>
+      <li><a href="https://hub.unicornhub.cloud/terms" data-es="Términos de servicio" data-en="Terms of service">Términos de servicio</a></li>
+      <li><a href="https://hub.unicornhub.cloud/privacy" data-es="Privacidad" data-en="Privacy">Privacidad</a></li>
     </ul>
-    <h3 class="footer-subhead" data-es="Doná" data-en="Donate">Doná</h3>
+  </div>
+  <div>
+    <h3 data-es="Doná" data-en="Donate">Doná</h3>
     <ul>
       {paypal && <li><a href={paypal.href}><span aria-hidden="true">💜</span> PayPal</a></li>}
       {cafecito && <li><a href={cafecito.href}><span aria-hidden="true">☕</span> Cafecito</a></li>}
