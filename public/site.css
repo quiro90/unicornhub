@@ -5,6 +5,8 @@
   --display: var(--font-sans);
   --gutter: clamp(18px, 4.5vw, 56px);
   --frame: 64rem;
+  /* dónde empieza lo de adentro: la cabecera se alinea con el contenido y el pie */
+  --edge: max(var(--gutter), calc((100% - var(--frame)) / 2));
 
   /* Core logo palette (unicorn-cloud light) */
   --page: #fffbf8;
@@ -310,7 +312,7 @@ nav {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 16px var(--gutter);
+  padding: 16px var(--edge);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -407,7 +409,7 @@ nav > * { pointer-events: auto; }
 .menu {
   position: absolute;
   top: 64px;
-  left: var(--gutter);
+  left: var(--edge);
   width: 244px;
   max-height: calc(100dvh - 80px);
   overflow-y: auto;
@@ -1119,7 +1121,7 @@ p code {
 .manager-compat p { margin: auto; color: var(--muted); font-size: 14px; }
 
 /* Chapter 08 — Interactive terminal demo */
-.download .terminal-wrap { max-width: 740px; margin: 30px auto 0; }
+.terminal-wrap { max-width: 740px; margin: 30px auto 0; }
 .terminal {
   position: relative;
   text-align: left;
@@ -1313,6 +1315,27 @@ p code {
 .connect-copy {
   flex: none;
   min-width: 96px;
+}
+.install-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+.install-pkg {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fill);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+}
+.install-pkg:hover,
+.install-pkg:focus-visible {
+  text-decoration-color: currentColor;
 }
 
 @font-face {
@@ -1555,7 +1578,6 @@ footer {
   .nav-drop:last-child .menu { left: auto; right: 0; }
 }
 @media (max-width: 420px) {
-  nav { padding-inline: 12px; }
   .brand, .navright { gap: 5px; }
   .nav-control { padding-inline: 8px; font-size: 12px; }
   .theme-toggle { width: 34px; height: 34px; }
@@ -1563,9 +1585,14 @@ footer {
   .hero .buttons { gap: 8px; }
   .hero .buttons a { font-size: 14px; padding-inline: 14px; }
 }
-@media (max-width: 370px) {
+@media (max-width: 389px) {
   .nav-chevron { display: none; }
   .nav-control { padding-inline: 6px; }
+}
+@media (max-width: 340px) {
+  nav { gap: 6px; }
+  .brand, .navright { gap: 3px; }
+  .nav-control { padding-inline: 5px; }
 }
 @media (max-width: 380px) {
   .footer-columns { grid-template-columns: 1fr; }

@@ -217,12 +217,14 @@ $ unicorn cat src/config.ts#timeout
 
 <h2 id="manager">Unicorn Manager</h2>
 
+Podés abrir Unicorn Manager rápido desde [npm](https://www.npmjs.com/package/@unicornhub/unicorn) con `npx @unicornhub/unicorn` (requiere Node.js) o bajar el instalador directo desde [GitHub Releases](https://github.com/quiro90/unicorn/releases). Si ya tenés una instalación desde GitHub, al abrirlo te ofrece actualizarla.
+
 Unicorn Manager instala todo para tu usuario en `~/.unicorn` sin permisos de administrador. Desde ahí elegís agentes, revisás estadísticas locales y administrás las relaciones de archivos. También ajustás límites, actualizás o desinstalás. Una vez configurado, Unicorn funciona aunque cierres el Manager.
 
 Solo se conecta a internet para bajar modelos o buscar actualizaciones.
 
 ```text
-unicorn-manager
+npx @unicornhub/unicorn
 ```
 
 ### Elegir

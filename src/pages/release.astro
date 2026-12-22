@@ -14,7 +14,8 @@ const editions = [
     <p class="release-scope" data-es="Versiones de Unicorn (proyecto local open source)." data-en="Releases for Unicorn (local open-source project).">Versiones de Unicorn (proyecto local open source).</p>
     {editions.map(({ lang, file }) => <div class="edition" lang={lang} data-file={file}>
       <p><a href={`https://github.com/quiro90/unicorn/blob/main/${lang === 'es' ? 'README.ES.md' : 'README.md'}`}>{lang === 'es' ? 'Leer el README del proyecto' : 'Read the project README'}</a>
-        {' · '}<a href={`https://github.com/quiro90/unicorn/blob/main/${file}`}>{lang === 'es' ? 'Ver historial en GitHub' : 'View changelog on GitHub'}</a></p>
+        {' · '}<a href={`https://github.com/quiro90/unicorn/blob/main/${file}`}>{lang === 'es' ? 'Ver historial en GitHub' : 'View changelog on GitHub'}</a>
+        {' · '}<a href="https://www.npmjs.com/package/@unicornhub/unicorn">{lang === 'es' ? 'Ver en npm' : 'View on npm'}</a></p>
       <div class="entries" aria-live="polite"></div>
     </div>)}
   </div>

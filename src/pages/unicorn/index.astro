@@ -15,8 +15,8 @@ const managerAgents = [
 <h1 class="hero-title"><span data-es="Tu agente encuentra antes" data-en="Your agent finds">Tu agente encuentra antes</span> <em data-es="lo que importa." data-en="what matters sooner.">lo que importa.</em></h1>
 <p data-es="Busca en tu código y tus documentos sin gastar tokens de más. Gratis y en tu equipo." data-en="It searches your code and documents without wasting tokens. Free, and on your machine.">Busca en tu código y tus documentos sin gastar tokens de más. Gratis y en tu equipo.</p>
 <div class="buttons">
-    <a class="primary" href="https://github.com/quiro90/unicorn/releases">
-      <span data-es="Descargar" data-en="Download">Descargar</span>
+    <a class="primary" href="#install">
+      <span data-es="Instalar" data-en="Install">Instalar</span>
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-6-6 6 6 6-6M5 21h14"/></svg>
     </a>
     <a class="secondary" href={base + 'how-it-works/'} data-es="Documentación →" data-en="Documentation →">Documentación →</a>
@@ -194,8 +194,9 @@ const managerAgents = [
 </div>
 </section>
 
-<section class="download" id="demo">
+<section class="choice" id="demo">
 <div class="center reveal">
+<div class="kicker" data-es="06 · Ejemplos" data-en="06 · Examples">06 · Ejemplos</div>
 <h2>
 <span data-es="Probalo en tus proyectos." data-en="Try it on your projects.">Probalo en tus proyectos.</span>
 </h2>
@@ -253,9 +254,30 @@ const managerAgents = [
 </div>
 </div>
 </div>
+</div>
+</section>
+
+<section class="download" id="install">
+<div class="center reveal">
+<div class="kicker" data-es="07 · Empezar" data-en="07 · Get started">07 · Empezar</div>
+<h2><span data-es="Instalalo" data-en="Install it">Instalalo</span> <em data-es="en segundos." data-en="in seconds.">en segundos.</em></h2>
+<p data-es="Elegí cómo instalarlo: directo desde npm o bajando el instalador desde GitHub." data-en="Choose how to install it: straight from npm or by downloading the installer from GitHub.">Elegí cómo instalarlo: directo desde npm o bajando el instalador desde GitHub.</p>
+
+<div class="connect-box">
+  <div class="install-head">
+    <span class="badge" data-es="Rápido · npm" data-en="Quick · npm">Rápido · npm</span>
+    <a class="install-pkg" href="https://www.npmjs.com/package/@unicornhub/unicorn">@unicornhub/unicorn ↗</a>
+  </div>
+  <div class="connect-row">
+    <code class="connect-url">npx @unicornhub/unicorn</code>
+    <button type="button" class="primary connect-copy" data-copy="npx @unicornhub/unicorn" data-es="Copiar" data-en="Copy" data-copied-es="Copiado" data-copied-en="Copied">Copiar</button>
+  </div>
+  <p data-es="Abre Unicorn Manager para instalar Unicorn en tu equipo. Si ya lo tenés desde GitHub, te ofrece actualizarlo. Requiere Node.js." data-en="Opens Unicorn Manager to install Unicorn on your machine. If you already installed it from GitHub, it offers to update it. Requires Node.js.">Abre Unicorn Manager para instalar Unicorn en tu equipo. Si ya lo tenés desde GitHub, te ofrece actualizarlo. Requiere Node.js.</p>
+</div>
+
 <div class="buttons download-actions">
-  <a class="primary" href="https://github.com/quiro90/unicorn/releases">
-    <span data-es="Descargar" data-en="Download">Descargar</span>
+  <a class="secondary" href="https://github.com/quiro90/unicorn/releases">
+    <span data-es="Descargar desde GitHub" data-en="Download from GitHub">Descargar desde GitHub</span>
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-6-6 6 6 6-6M5 21h14"/></svg>
   </a>
   <a class="secondary" href={base + 'how-it-works/'} data-es="Documentación →" data-en="Documentation →">Documentación →</a>

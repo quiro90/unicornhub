@@ -23,6 +23,7 @@ const menuByPage: Record<PageKind, [string, string, string][]> = {
     ['#manager', 'Unicorn Manager', 'Unicorn Manager'],
     ['#speed', 'Un toque de magia', 'A touch of magic'],
     ['#demo', 'Ejemplos', 'Examples'],
+    ['#install', 'Instalar', 'Install'],
     ['/how-it-works/', 'Documentación', 'Documentation'],
     ['/release/', 'Release', 'Release'],
   ],
@@ -74,6 +75,7 @@ const products: { name: string; pages: PageKind[]; items: Item[] }[] = [
     items: [
       { href: '/unicorn/', es: 'Conocé Unicorn', en: 'Meet Unicorn', page: 'unicorn' },
       { href: '/how-it-works/', es: 'Documentación', en: 'Documentation', page: 'unicorn-guide' },
+      { href: 'https://www.npmjs.com/package/@unicornhub/unicorn', es: 'Paquete npm', en: 'npm package' },
       { href: 'https://github.com/quiro90/unicorn', es: 'Código', en: 'Code' },
     ],
   },
