@@ -43,8 +43,14 @@ const csp = [
   <meta http-equiv="Content-Security-Policy" content={csp}>
   <title>{title}</title>
   {description && <meta name="description" content={description}>}
-  {lang && <>
   <link rel="canonical" href={address(Astro.url.pathname)}>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Unicorn Hub">
+  <meta property="og:title" content={title}>
+  {description && <meta property="og:description" content={description}>}
+  <meta property="og:url" content={address(Astro.url.pathname)}>
+  <meta property="og:image" content={address(base + 'unicorn.logo.png')}>
+  {lang && <>
   <link rel="alternate" hreflang="es" href={address(spanishPath)}>
   <link rel="alternate" hreflang="en" href={address('/en' + spanishPath)}>
   </>}
