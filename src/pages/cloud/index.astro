@@ -1,10 +1,21 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Unicorn Cloud — Remote MCP" page="cloud">
 <main class="cloud-field">
-<section class="magic" id="cloud-home">
+<Hero id="cloud-home" image="unicorn.pet.agent.png" next={{ href: '#cloud-summary', es: 'DESCUBRÍ MÁS', en: 'DISCOVER MORE' }}>
+<div class="kicker" data-es="Unicorn Cloud · MCP remoto · Gratis" data-en="Unicorn Cloud · Remote MCP · Free">Unicorn Cloud · MCP remoto · Gratis</div>
+<h1 class="hero-title"><span data-es="Una memoria para" data-en="One memory for">Una memoria para</span> <em data-es="todos tus asistentes." data-en="all your assistants.">todos tus asistentes.</em></h1>
+<p data-es="Guardá algo en uno y retomalo en otro, sin volver a explicar todo." data-en="Save something in one and pick it up in another, without explaining it all again.">Guardá algo en uno y retomalo en otro, sin volver a explicar todo.</p>
+<div class="buttons">
+    <a class="primary" href="https://hub.unicornhub.cloud" data-es="Abrir Unicorn Cloud ↗" data-en="Open Unicorn Cloud ↗">Abrir Unicorn Cloud ↗</a>
+    <a class="secondary" href={base + 'cloud/how-it-works/'} data-es="Documentación →" data-en="Documentation →">Documentación →</a>
+</div>
+</Hero>
+
+<section class="magic" id="cloud-summary">
 <svg class="rainbow" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-hidden="true">
 <g fill="none" stroke-width="24">
 <path d="M-100 510 Q600 -310 1300 510" stroke="#dfb4f2"/>
@@ -17,48 +28,38 @@ const base = import.meta.env.BASE_URL;
 <span class="spark s2" aria-hidden="true">✦</span>
 <span class="spark s3" aria-hidden="true">✧</span>
 <div class="center reveal visible">
-  <img class="mascot-small" src={base + 'unicorn.pet.agent.png'} alt="">
-  <div class="kicker" data-es="MCP remoto · Proyecto cerrado · Gratis con cupo diario" data-en="Remote MCP · Closed project · Free with daily quota">MCP remoto · Proyecto cerrado · Gratis con cupo diario</div>
-  <h2><span data-es="Unicorn Cloud," data-en="Unicorn Cloud,">Unicorn Cloud,</span> <em data-es="memoria compartida por MCP." data-en="shared memory over MCP.">memoria compartida por MCP.</em></h2>
-  <p class="intro">
-    <strong data-es="Un servidor MCP remoto en Cloudflare" data-en="A remote MCP server on Cloudflare">Un servidor MCP remoto en Cloudflare</strong>{' '}
-    <span data-es="que les da a tus asistentes de IA una memoria persistente y compartida." data-en="that gives your AI assistants persistent, shared memory.">que les da a tus asistentes de IA una memoria persistente y compartida.</span>
-  </p>
-  <p class="intro-detail" data-es="Es un servicio separado de Unicorn local y no depende de él. Tus asistentes saben para qué sirve la memoria y la usan cuando viene al caso o cuando se lo pedís." data-en="A separate service from local Unicorn with no dependency on it. Your assistants know what the memory is for and use it when it fits or when you ask.">Es un servicio separado de Unicorn local y no depende de él. Tus asistentes saben para qué sirve la memoria y la usan cuando viene al caso o cuando se lo pedís.</p>
+  <h2><span data-es="Memoria compartida" data-en="Shared memory">Memoria compartida</span> <em data-es="para tus herramientas." data-en="for your tools.">para tus herramientas.</em></h2>
+  <p class="intro" data-es="Cambiar de asistente ya no es empezar de cero." data-en="Switching assistants no longer means starting over.">Cambiar de asistente ya no es empezar de cero.</p>
   <ul class="powers">
     <li>
       <svg class="memory" viewBox="0 0 44 44" aria-hidden="true"><path d="M16 14a6 6 0 0 1 12 0v2h3a5 5 0 0 1 0 10h-2v2a7 7 0 0 1-14 0v-2h-2a5 5 0 0 1 0-10h3zM22 14v17"/></svg>
       <div>
-        <h3 data-es="Memoria entre asistentes" data-en="Memory across assistants">Memoria entre asistentes</h3>
-        <p data-es="Guardá, consultá y borrá recuerdos por tema con save, recall y forget desde cualquier asistente conectado." data-en="Save, search and forget notes by topic with save, recall and forget from any connected assistant.">Guardá, consultá y borrá recuerdos por tema con save, recall y forget desde cualquier asistente conectado.</p>
+        <h3 data-es="Retomá donde quedaste" data-en="Pick up where you left off">Retomá donde quedaste</h3>
+        <p data-es="Guardá una decisión en un asistente y seguí el trabajo desde otro." data-en="Save a decision in one assistant and carry on from another.">Guardá una decisión en un asistente y seguí el trabajo desde otro.</p>
       </div>
     </li>
     <li>
       <svg class="globe" viewBox="0 0 44 44" aria-hidden="true"><rect x="10" y="10" width="24" height="24" rx="5"/><path d="M16 18h12M16 23h12M16 28h8"/></svg>
       <div>
-        <h3 data-es="Temas completos en bloques" data-en="Full topics in blocks">Temas completos en bloques</h3>
-        <p data-es="En lugar de frases sueltas, recall devuelve temas enteros con filtros por proyecto, fechas o palabras, marcados como datos." data-en="Instead of isolated fragments, recall returns full topics with project, date or keyword filters, wrapped clearly as data.">En lugar de frases sueltas, recall devuelve temas enteros con filtros por proyecto, fechas o palabras, marcados como datos.</p>
+        <h3 data-es="El tema entero, no frases sueltas" data-en="The whole topic, not loose fragments">El tema entero, no frases sueltas</h3>
+        <p data-es="Recuperás lo decidido, lo hecho y lo pendiente, con su contexto." data-en="Get back what was decided, done and left pending, with its context.">Recuperás lo decidido, lo hecho y lo pendiente, con su contexto.</p>
       </div>
     </li>
     <li>
       <svg class="search" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 15h24M10 22h16M10 29h20M31 24l4 4-4 4"/></svg>
       <div>
-        <h3 data-es="Vos pedís, tu asistente recuerda" data-en="You ask, your assistant remembers">Vos pedís, tu asistente recuerda</h3>
-        <p data-es="Usalo con pedidos directos o con sus atajos. Unicorn le explica al asistente para qué sirve cada herramienta, sin ordenarle que guarde o busque por su cuenta." data-en="Use direct requests or its shortcuts. Unicorn tells the assistant what each tool is for, without ordering it to save or search on its own.">Usalo con pedidos directos o con sus atajos. Unicorn le explica al asistente para qué sirve cada herramienta, sin ordenarle que guarde o busque por su cuenta.</p>
+        <h3 data-es="Pedilo con tus palabras" data-en="Ask in your own words">Pedilo con tus palabras</h3>
+        <p data-es="“Guardá esto”. “¿En qué habíamos quedado?”. Tu asistente sabe qué hacer." data-en="“Save this.” “Where did we leave off?” Your assistant knows what to do.">“Guardá esto”. “¿En qué habíamos quedado?”. Tu asistente sabe qué hacer.</p>
       </div>
     </li>
     <li>
       <svg class="sparkle" viewBox="0 0 44 44" aria-hidden="true"><path d="M14 29h17a6 6 0 0 0 1-11.9A9 9 0 0 0 14.5 15 6.5 6.5 0 0 0 14 29z"/></svg>
       <div>
-        <h3 data-es="Liviano y con cupo diario" data-en="Lightweight with daily quota">Liviano y con cupo diario</h3>
-        <p data-es="Cloudflare solo guarda lo mínimo y atiende pedidos: no corre modelos propios. Hoy se ofrece gratis con créditos diarios para sostener la infraestructura." data-en="Cloudflare stores only the essentials and serves requests—no hosted AI models. Offered free today with daily credits to keep infrastructure sustainable.">Cloudflare solo guarda lo mínimo y atiende pedidos: no corre modelos propios. Hoy se ofrece gratis con créditos diarios para sostener la infraestructura.</p>
+        <h3 data-es="Gratis y sin instalar nada" data-en="Free, nothing to install">Gratis y sin instalar nada</h3>
+        <p data-es="Pegás una dirección, aprobás el acceso y listo. Por ahora, con cupo limitado." data-en="Paste one address, approve access and you're set. Limited spots for now.">Pegás una dirección, aprobás el acceso y listo. Por ahora, con cupo limitado.</p>
       </div>
     </li>
   </ul>
-  <div class="buttons">
-    <a class="primary" href="https://hub.unicornhub.cloud" data-es="Abrir Unicorn Cloud ↗" data-en="Open Unicorn Cloud ↗">Abrir Unicorn Cloud ↗</a>
-    <a class="secondary" href={base + 'cloud/how-it-works/'} data-es="Documentación →" data-en="Documentation →">Documentación →</a>
-  </div>
 </div>
 </section>
 
@@ -67,8 +68,7 @@ const base = import.meta.env.BASE_URL;
 <div>
 <div class="kicker" data-es="01 · Memoria compartida" data-en="01 · Shared memory">01 · Memoria compartida</div>
 <h2><span data-es="Cambiá de asistente." data-en="Switch assistants.">Cambiá de asistente.</span> <em data-es="No pierdas el hilo." data-en="Keep the thread.">No pierdas el hilo.</em></h2>
-<p data-es="Empezá una tarea en un asistente en la nube y seguila más tarde desde otro o desde tu app de escritorio. Unicorn Cloud guarda recuerdos organizados por tema y proyecto, y los devuelve en bloques completos para mantener el contexto." data-en="Start a task in a cloud assistant and pick it up later in another one or in your desktop app. Unicorn Cloud organizes notes by topic and project, returning complete blocks so context stays intact.">Empezá una tarea en un asistente en la nube y seguila más tarde desde otro o desde tu app de escritorio. Unicorn Cloud guarda recuerdos organizados por tema y proyecto, y los devuelve en bloques completos para mantener el contexto.</p>
-<p data-es="Cada línea tiene su propio #id para que puedas corregir o olvidar lo viejo sin reescribir el tema entero." data-en="Each line keeps its own #id so outdated or repeated notes can be removed without rewriting the whole topic.">Cada línea tiene su propio #id para que puedas corregir o olvidar lo viejo sin reescribir el tema entero.</p>
+<p data-es="Empezá una tarea en un asistente y seguila desde otro. Los recuerdos se guardan por tema y proyecto, y vuelven completos." data-en="Start a task in one assistant and continue it from another. Memories are saved by topic and project, and come back whole.">Empezá una tarea en un asistente y seguila desde otro. Los recuerdos se guardan por tema y proyecto, y vuelven completos.</p>
 </div>
 <div class="memory-scene">
   <img class="illustration" src={base + 'unicorn.pet.read.png'} alt="">
@@ -96,8 +96,7 @@ const base = import.meta.env.BASE_URL;
 <br>
 <em data-es="Tus reglas." data-en="Your rules.">Tus reglas.</em>
 </h2>
-<p data-es="Desde el panel web podés buscar, leer, descargar en SQLite o borrar temas y tu cuenta cuando quieras. También podés dejar la memoria en solo lectura." data-en="From the web dashboard you can filter, read, export as SQLite or delete topics and your account anytime. You can also switch your memory to read-only.">Desde el panel web podés buscar, leer, descargar en SQLite o borrar temas y tu cuenta cuando quieras. También podés dejar la memoria en solo lectura.</p>
-<p data-es="Cada recuerdo vuelve envuelto en etiquetas <memory> avisando al asistente que es información y no instrucciones, y los asistentes solo acceden después de que apruebes el permiso." data-en="Every recalled note comes wrapped in <memory> tags reminding the assistant it is data, not instructions, and assistants only connect after you approve access.">Cada recuerdo vuelve envuelto en etiquetas &lt;memory&gt; avisando al asistente que es información y no instrucciones, y los asistentes solo acceden después de que apruebes el permiso.</p>
+<p data-es="Desde el panel buscás, descargás o borrás lo que quieras. Un asistente solo entra si vos lo aprobás, y podés dejar la memoria en solo lectura." data-en="From the dashboard you search, download or delete whatever you want. An assistant only gets in if you approve it, and you can make your memory read-only.">Desde el panel buscás, descargás o borrás lo que quieras. Un asistente solo entra si vos lo aprobás, y podés dejar la memoria en solo lectura.</p>
 <div class="provider-groups">
 <div class="provider-group">
 <div class="provider-label" data-es="Herramientas MCP" data-en="MCP tools">Herramientas MCP</div>
@@ -105,23 +104,6 @@ const base = import.meta.env.BASE_URL;
 <span>save</span>
 <span>recall</span>
 <span>forget</span>
-</div>
-</div>
-<div class="provider-group">
-<div class="provider-label" data-es="Filtros de recall" data-en="Recall filters">Filtros de recall</div>
-<div class="providers">
-<span>project</span>
-<span>since / until</span>
-<span>must</span>
-<span>exclude</span>
-<span>topic</span>
-</div>
-</div>
-<div class="provider-group">
-<div class="provider-label" data-es="Prompts directos" data-en="Direct prompts">Prompts directos</div>
-<div class="providers">
-<span>unicorn-save</span>
-<span>unicorn-recall</span>
 </div>
 </div>
 </div>

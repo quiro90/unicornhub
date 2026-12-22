@@ -435,7 +435,7 @@ nav > * { pointer-events: auto; }
 .nav-drop { position: relative; }
 .nav-drop summary { cursor: pointer; list-style: none; user-select: none; }
 .nav-drop summary::-webkit-details-marker { display: none; }
-.nav-drop .menu { top: calc(100% + 8px); left: 0; width: 184px; }
+.nav-drop .menu { top: calc(100% + 8px); left: 0; width: 208px; }
 .nav-chevron {
   width: 12px;
   height: 12px;
@@ -511,7 +511,7 @@ main section {
   font-style: normal;
   color: var(--fill);
 }
-h2 {
+h2, .hero-title {
   font-family: var(--display);
   font-size: clamp(34px, 4.4vw, 58px);
   line-height: 1.08;
@@ -521,7 +521,7 @@ h2 {
   color: var(--ink);
   text-wrap: balance;
 }
-h2 em, .tagline em {
+h2 em, .hero-title em, .tagline em {
   font-style: normal;
   color: var(--fill);
 }
@@ -1550,19 +1550,21 @@ footer {
   .hero-art img { max-height: 54svh; }
   .magic .mascot-small { max-height: 24svh; }
 }
+@media (max-width: 540px) {
+  .nav-long { display: none; }
+  .nav-drop:last-child .menu { left: auto; right: 0; }
+}
 @media (max-width: 420px) {
   nav { padding-inline: 12px; }
   .brand, .navright { gap: 5px; }
   .nav-control { padding-inline: 8px; font-size: 12px; }
   .theme-toggle { width: 34px; height: 34px; }
   .nav-control { height: 34px; }
-  .nav-long { display: none; }
   .hero .buttons { gap: 8px; }
   .hero .buttons a { font-size: 14px; padding-inline: 14px; }
 }
 @media (max-width: 370px) {
   .nav-chevron { display: none; }
-  .nav-drop .menu { width: 156px; }
   .nav-control { padding-inline: 6px; }
 }
 @media (max-width: 380px) {

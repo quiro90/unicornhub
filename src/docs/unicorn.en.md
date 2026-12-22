@@ -19,7 +19,7 @@ The examples on this page are illustrative.
 2. **Compare by meaning.** To search by meaning, Unicorn compares your query with the top candidates using local embeddings. An embedding represents a piece of text as a vector of numbers. Cosine similarity measures whether two vectors point in similar directions, even when the texts use different words.
 3. **Combine the rankings.** Reciprocal Rank Fusion (RRF) combines each passage’s position in the lexical and semantic lists. A passage near the top of both gains priority. Unicorn returns the most relevant passages that fit the output budget first.
 
-> Unicorn picks the model for each candidate. `blink-code-16M` compares code snippets and `blink-multilingual-64M` compares prose and documents. Both run on your machine; Unicorn runs no generative LLM.
+> Unicorn picks the model for each candidate. `blink-code-16M` compares code snippets and `blink-multilingual-64M` compares prose and documents. Both run on your machine; Unicorn runs no generative LLM. The models are unloaded from memory after you stop searching.
 
 <h2 id="code">Search code</h2>
 
@@ -179,6 +179,8 @@ Short-term memory tracks for 2 minutes which files that agent already saw in the
 
 <h2 id="agent">Agent integration</h2>
 
+> Unicorn does not automatically hide `.env` files, keys or certificates. Permissions are always your agent's.
+
 Unicorn Manager installs a skill in each client you choose. This short guide tells the agent when to call Unicorn. In supported clients, a hook automatically adapts searches and reads.
 
 ```text
@@ -215,7 +217,9 @@ $ unicorn cat src/config.ts#timeout
 
 <h2 id="manager">Unicorn Manager</h2>
 
-Unicorn Manager installs everything for your user in `~/.unicorn` with no admin rights. From there you pick agents, view local stats and manage file relations.
+Unicorn Manager installs everything for your user in `~/.unicorn` with no admin rights. From there you pick agents, view local stats and manage file relations. You can also adjust limits, update or uninstall. Once configured, Unicorn keeps working even when the Manager is closed.
+
+It only goes online to download models or check for updates.
 
 ```text
 unicorn-manager

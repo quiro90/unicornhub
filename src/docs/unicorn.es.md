@@ -19,7 +19,7 @@ Los ejemplos de esta página son ilustrativos.
 2. **Comparar por significado.** Para buscar por significado, Unicorn compara tu consulta con los mejores candidatos mediante embeddings locales. Un embedding representa un texto como un vector de números. La similitud coseno mide si dos vectores apuntan en direcciones parecidas, incluso cuando los textos usan palabras distintas.
 3. **Combinar los resultados.** Reciprocal Rank Fusion (RRF) combina los puestos de cada fragmento en las listas léxica y semántica. Un pasaje bien situado en ambas gana prioridad. Unicorn entrega primero los fragmentos más relevantes que caben en el presupuesto de salida.
 
-> Unicorn elige el modelo según el contenido de cada candidato. `blink-code-16M` compara fragmentos de código y `blink-multilingual-64M` compara prosa y documentos. Ambos corren en tu equipo; Unicorn no ejecuta ningún LLM generativo.
+> Unicorn elige el modelo según el contenido de cada candidato. `blink-code-16M` compara fragmentos de código y `blink-multilingual-64M` compara prosa y documentos. Ambos corren en tu equipo; Unicorn no ejecuta ningún LLM generativo. Los modelos se descargan de la memoria cuando dejás de buscar.
 
 <h2 id="code">Buscar en código</h2>
 
@@ -179,6 +179,8 @@ La memoria corta recuerda por 2 minutos qué archivos ya vio ese agente en el pr
 
 <h2 id="agent">Integración con tu agente</h2>
 
+> Unicorn no oculta automáticamente archivos `.env`, claves ni certificados. Los permisos siempre son los de tu agente.
+
 Unicorn Manager instala una skill en cada cliente que elegís. Esta guía breve le indica al agente cuándo llamar a Unicorn. En los clientes compatibles, un hook adapta automáticamente las búsquedas y lecturas.
 
 ```text
@@ -215,7 +217,9 @@ $ unicorn cat src/config.ts#timeout
 
 <h2 id="manager">Unicorn Manager</h2>
 
-Unicorn Manager instala todo para tu usuario en `~/.unicorn` sin permisos de administrador. Desde ahí elegís agentes, revisás estadísticas locales y administrás las relaciones de archivos.
+Unicorn Manager instala todo para tu usuario en `~/.unicorn` sin permisos de administrador. Desde ahí elegís agentes, revisás estadísticas locales y administrás las relaciones de archivos. También ajustás límites, actualizás o desinstalás. Una vez configurado, Unicorn funciona aunque cierres el Manager.
+
+Solo se conecta a internet para bajar modelos o buscar actualizaciones.
 
 ```text
 unicorn-manager

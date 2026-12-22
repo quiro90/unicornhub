@@ -10,13 +10,13 @@ const base = import.meta.env.BASE_URL;
 
 const menuByPage: Record<PageKind, [string, string, string][]> = {
   home: [
-    ['#home', 'Inicio', 'Home'],
+    ['#home', 'Unicorn Hub', 'Unicorn Hub'],
     ['#story', 'La historia', 'The story'],
     ['#get-involved', 'Soporte y comunidad', 'Support & community'],
   ],
   unicorn: [
-    ['/', 'Inicio', 'Home'],
-    ['#unicorn-home', 'Unicorn', 'Unicorn'],
+    ['/', 'Unicorn Hub', 'Unicorn Hub'],
+    ['#unicorn-summary', 'Qué hace por vos', 'What it does for you'],
     ['#problem', 'Con y sin Unicorn', 'With and without Unicorn'],
     ['#search', 'Búsqueda inteligente', 'Smart search'],
     ['#relations', 'Relaciones de archivos', 'File relations'],
@@ -27,15 +27,15 @@ const menuByPage: Record<PageKind, [string, string, string][]> = {
     ['/release/', 'Release', 'Release'],
   ],
   cloud: [
-    ['/', 'Inicio', 'Home'],
-    ['#cloud-home', 'Unicorn Cloud', 'Unicorn Cloud'],
+    ['/', 'Unicorn Hub', 'Unicorn Hub'],
+    ['#cloud-summary', 'Qué hace por vos', 'What it does for you'],
     ['#cloud-memory', 'Memoria compartida', 'Shared memory'],
     ['#cloud-control', 'Control y seguridad', 'Control & safety'],
     ['#cloud-how', 'Cómo se conecta', 'How it connects'],
     ['/cloud/how-it-works/', 'Documentación', 'Documentation'],
   ],
   'unicorn-guide': [
-    ['/', 'Inicio', 'Home'],
+    ['/', 'Unicorn Hub', 'Unicorn Hub'],
     ['/unicorn/', 'Volver a Unicorn', 'Back to Unicorn'],
     ['#ranking', 'Cómo se ordena', 'How results are ranked'],
     ['#code', 'Buscar en código', 'Search code'],
@@ -46,7 +46,7 @@ const menuByPage: Record<PageKind, [string, string, string][]> = {
     ['#manager', 'Unicorn Manager', 'Unicorn Manager'],
   ],
   'cloud-guide': [
-    ['/', 'Inicio', 'Home'],
+    ['/', 'Unicorn Hub', 'Unicorn Hub'],
     ['/cloud/', 'Volver a Unicorn Cloud', 'Back to Unicorn Cloud'],
     ['#connect', 'Conectar un asistente', 'Connect an assistant'],
     ['#tools', 'Herramientas', 'Tools'],
@@ -56,7 +56,7 @@ const menuByPage: Record<PageKind, [string, string, string][]> = {
     ['#problems', 'Problemas comunes', 'Troubleshooting'],
   ],
   release: [
-    ['/', 'Inicio', 'Home'],
+    ['/', 'Unicorn Hub', 'Unicorn Hub'],
     ['/unicorn/', 'Unicorn', 'Unicorn'],
     ['/cloud/', 'Unicorn Cloud', 'Unicorn Cloud'],
     ['/how-it-works/', 'Documentación', 'Documentation'],
@@ -72,7 +72,7 @@ const products: { name: string; pages: PageKind[]; items: Item[] }[] = [
     name: 'Unicorn',
     pages: ['unicorn', 'unicorn-guide', 'release'],
     items: [
-      { href: '/unicorn/', es: 'Inicio', en: 'Home', page: 'unicorn' },
+      { href: '/unicorn/', es: 'Conocé Unicorn', en: 'Meet Unicorn', page: 'unicorn' },
       { href: '/how-it-works/', es: 'Documentación', en: 'Documentation', page: 'unicorn-guide' },
       { href: 'https://github.com/quiro90/unicorn', es: 'Código', en: 'Code' },
     ],
@@ -81,7 +81,7 @@ const products: { name: string; pages: PageKind[]; items: Item[] }[] = [
     name: 'Unicorn Cloud',
     pages: ['cloud', 'cloud-guide'],
     items: [
-      { href: '/cloud/', es: 'Inicio', en: 'Home', page: 'cloud' },
+      { href: '/cloud/', es: 'Conocé Unicorn Cloud', en: 'Meet Unicorn Cloud', page: 'cloud' },
       { href: '/cloud/how-it-works/', es: 'Documentación', en: 'Documentation', page: 'cloud-guide' },
       { href: 'https://hub.unicornhub.cloud/terms', es: 'Términos', en: 'Terms' },
       { href: 'https://hub.unicornhub.cloud/privacy', es: 'Privacidad', en: 'Privacy' },

@@ -25,7 +25,7 @@ sections:
 https://mcp.unicornhub.cloud
 ```
 
-There is nothing to install. Unicorn Cloud is independent from local Unicorn: it doesn't read your files or need the desktop app.
+There is nothing to install. Unicorn Cloud is independent from local Unicorn: it doesn't read your files or need the desktop app. It runs on Cloudflare and is a closed-source project.
 
 <h2 id="connect">Connect an assistant</h2>
 

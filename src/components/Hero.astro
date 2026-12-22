@@ -1,0 +1,35 @@
+---
+// La primera pantalla de una portada: texto de un lado y el unicornio del otro.
+interface Props {
+  id: string;
+  image: string;
+  /** Hacia dónde lleva la flecha de abajo, y qué dice. */
+  next: { href: string; es: string; en: string };
+}
+
+const { id, image, next } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<section class="hero" id={id}>
+<div class="wrap">
+<div><slot /></div>
+<div class="hero-art">
+<svg class="magic-wind" viewBox="0 0 500 500" aria-hidden="true">
+<path d="M40 315 C-20 210 110 125 258 145 S525 253 452 324" stroke="#b6ebdf" stroke-width="3"/>
+<path d="M47 366 C-11 306 155 350 276 280 S495 126 466 91" stroke="#d8c7f5" stroke-width="3"/>
+<path d="M53 407 C112 450 344 446 442 354" stroke="#f5d6aa" stroke-width="2.5"/>
+</svg>
+<span class="twinkle t1" aria-hidden="true">✦</span>
+<span class="twinkle t2" aria-hidden="true">✧</span>
+<span class="twinkle t3" aria-hidden="true">✦</span>
+<span class="twinkle t4" aria-hidden="true">✧</span>
+<span class="twinkle t5" aria-hidden="true">✦</span>
+<span class="twinkle t6" aria-hidden="true">✧</span>
+<img class="illustration" src={base + image} alt="">
+</div>
+</div>
+<a class="hint" href={next.href}>
+<span data-es={next.es} data-en={next.en}>{next.es}</span>
+<b>↓</b>
+</a>
+</section>

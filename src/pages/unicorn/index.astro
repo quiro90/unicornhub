@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/Hero.astro';
 const base = import.meta.env.BASE_URL;
 const managerAgents = [
   'Codex', 'Claude Code', 'GitHub Copilot', 'Cursor', 'OpenCode', 'Qoder CLI',
@@ -9,7 +10,20 @@ const managerAgents = [
 ---
 <Layout title="Unicorn — Local & Open Source" page="unicorn">
 <main class="cloud-field">
-<section class="magic" id="unicorn-home">
+<Hero id="unicorn-home" image="unicorn.pet.pc.png" next={{ href: '#unicorn-summary', es: 'DESCUBRÍ MÁS', en: 'DISCOVER MORE' }}>
+<div class="kicker" data-es="Unicorn · Open source · Local" data-en="Unicorn · Open source · Local">Unicorn · Open source · Local</div>
+<h1 class="hero-title"><span data-es="Tu agente encuentra antes" data-en="Your agent finds">Tu agente encuentra antes</span> <em data-es="lo que importa." data-en="what matters sooner.">lo que importa.</em></h1>
+<p data-es="Busca en tu código y tus documentos sin gastar tokens de más. Gratis y en tu equipo." data-en="It searches your code and documents without wasting tokens. Free, and on your machine.">Busca en tu código y tus documentos sin gastar tokens de más. Gratis y en tu equipo.</p>
+<div class="buttons">
+    <a class="primary" href="https://github.com/quiro90/unicorn/releases">
+      <span data-es="Descargar" data-en="Download">Descargar</span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-6-6 6 6 6-6M5 21h14"/></svg>
+    </a>
+    <a class="secondary" href={base + 'how-it-works/'} data-es="Documentación →" data-en="Documentation →">Documentación →</a>
+</div>
+</Hero>
+
+<section class="magic" id="unicorn-summary">
 <svg class="rainbow" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-hidden="true">
 <g fill="none" stroke-width="24">
 <path d="M-100 510 Q600 -310 1300 510" stroke="#dfb4f2"/>
@@ -22,51 +36,38 @@ const managerAgents = [
 <span class="spark s2" aria-hidden="true">✦</span>
 <span class="spark s3" aria-hidden="true">✧</span>
 <div class="center reveal visible">
-  <img class="mascot-small" src={base + 'unicorn.pet.pc.png'} alt="">
-  <div class="kicker" data-es="Open source · Local · MIT" data-en="Open source · Local · MIT">Open source · Local · MIT</div>
-  <h2><span data-es="Unicorn para tus archivos," data-en="Unicorn for your files,">Unicorn para tus archivos,</span> <em data-es="100 % local." data-en="100% local.">100 % local.</em></h2>
-  <p class="intro">
-    <strong data-es="Un motor de búsqueda y contexto para agentes de IA." data-en="A search and context engine for AI agents.">Un motor de búsqueda y contexto para agentes de IA.</strong>{' '}
-    <span data-es="Le entrega a tu agente lo que importa de tu código y tus documentos para gastar menos tokens y menos turnos." data-en="It gives your agent what matters from your code and documents so it spends fewer tokens and fewer turns.">Le entrega a tu agente lo que importa de tu código y tus documentos para gastar menos tokens y menos turnos.</span>
-  </p>
-  <p class="intro-detail" data-es="Corre entero en tu equipo con modelos locales Blink. Sin LLM generativo, sin claves API y sin enviar tu código a internet." data-en="Runs entirely on your machine with local Blink models. No generative LLM, no API keys, and your code stays on your computer.">Corre entero en tu equipo con modelos locales Blink. Sin LLM generativo, sin claves API y sin enviar tu código a internet.</p>
+  <h2><span data-es="Optimizá el contexto" data-en="Optimize the context">Optimizá el contexto</span> <em data-es="de tu agente." data-en="your agent gets.">de tu agente.</em></h2>
+  <p class="intro" data-es="Cada token cuenta. Unicorn ayuda a que se usen en lo que importa." data-en="Every token counts. Unicorn helps you spend them on what matters.">Cada token cuenta. Unicorn ayuda a que se usen en lo que importa.</p>
   <ul class="powers">
     <li>
       <svg class="search" viewBox="0 0 44 44" aria-hidden="true"><path d="M28 28l10 10M31 19a12 12 0 1 1-24 0 12 12 0 1 1 24 0M13 19a6 6 0 0 1 6-6"/></svg>
       <div>
-        <h3 data-es="Las herramientas de siempre, ordenadas" data-en="The usual tools, ranked">Las herramientas de siempre, ordenadas</h3>
-        <p data-es="Tu agente usa rg, find o cat con las mismas opciones. Unicorn ejecuta la herramienta real y pone primero lo más relevante." data-en="Your agent runs rg, find or cat with the same flags. Unicorn runs the real tool and puts the most relevant results first.">Tu agente usa rg, find o cat con las mismas opciones. Unicorn ejecuta la herramienta real y pone primero lo más relevante.</p>
+        <h3 data-es="Menos ruido, menos tokens" data-en="Less noise, fewer tokens">Menos ruido, menos tokens</h3>
+        <p data-es="Lo más relevante llega primero, para que tu agente no gaste leyendo de más." data-en="The most relevant results come first, so your agent doesn't spend tokens on extra reading.">Lo más relevante llega primero, para que tu agente no gaste leyendo de más.</p>
       </div>
     </li>
     <li>
       <svg class="sparkle" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 8h14l8 8v20H12zM26 8v8h8M17 22h10M17 28h10"/></svg>
       <div>
-        <h3 data-es="Documentos y comprimidos" data-en="Documents and archives">Documentos y comprimidos</h3>
-        <p data-es="Lee Word, Excel, PowerPoint y LibreOffice como Markdown, y abre .zip, .7z y .tar.gz como carpetas sin extraer nada." data-en="Reads Word, Excel, PowerPoint and LibreOffice files as Markdown, and browses .zip, .7z and .tar.gz as folders without unpacking.">Lee Word, Excel, PowerPoint y LibreOffice como Markdown, y abre .zip, .7z y .tar.gz como carpetas sin extraer nada.</p>
+        <h3 data-es="Tus documentos también cuentan" data-en="Your documents count too">Tus documentos también cuentan</h3>
+        <p data-es="Word, Excel, PowerPoint y hasta lo que está dentro de un .zip, listos para tu agente." data-en="Word, Excel, PowerPoint and even what's inside a .zip, ready for your agent.">Word, Excel, PowerPoint y hasta lo que está dentro de un .zip, listos para tu agente.</p>
       </div>
     </li>
     <li>
       <svg class="memory" viewBox="0 0 44 44" aria-hidden="true"><circle cx="13" cy="14" r="5"/><circle cx="31" cy="14" r="5"/><circle cx="22" cy="31" r="5"/><path d="M17.5 16.5 26.5 16.5M15.5 18.5 19.5 26.5M28.5 18.5 24.5 26.5"/></svg>
       <div>
-        <h3 data-es="Relaciones de archivos" data-en="File relations">Relaciones de archivos</h3>
-        <p data-es="Aprende qué archivos cambian o se usan juntos en cada proyecto y sugiere cuáles revisar, sin guardar conversaciones." data-en="Learns which files change or are used together in each project and suggests which ones to check, without storing chats.">Aprende qué archivos cambian o se usan juntos en cada proyecto y sugiere cuáles revisar, sin guardar conversaciones.</p>
+        <h3 data-es="Aprende cómo trabajás" data-en="It learns how you work">Aprende cómo trabajás</h3>
+        <p data-es="Descubre qué archivos van juntos y le sugiere a tu agente cuál mirar después." data-en="It discovers which files go together and suggests where your agent should look next.">Descubre qué archivos van juntos y le sugiere a tu agente cuál mirar después.</p>
       </div>
     </li>
     <li>
       <svg class="globe" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 7 35 12v10c0 8-5.5 13.5-13 16-7.5-2.5-13-8-13-16V12zM17 22l3.5 3.5L28 18"/></svg>
       <div>
-        <h3 data-es="Privado y sin configuración extra" data-en="Private, zero keys needed">Privado y sin configuración extra</h3>
-        <p data-es="Sin cuentas, sin claves API ni modelos generativos pesados. Solo se conecta a internet para bajar modelos o buscar actualizaciones." data-en="No accounts, no API keys and no heavy generative models. It only goes online when the Manager downloads models or checks updates.">Sin cuentas, sin claves API ni modelos generativos pesados. Solo se conecta a internet para bajar modelos o buscar actualizaciones.</p>
+        <h3 data-es="Tuyo y en tu equipo" data-en="Yours, on your machine">Tuyo y en tu equipo</h3>
+        <p data-es="Unicorn no envía tu código a ningún lado. Sin cuentas ni claves API." data-en="Unicorn doesn't send your code anywhere. No accounts, no API keys.">Unicorn no envía tu código a ningún lado. Sin cuentas ni claves API.</p>
       </div>
     </li>
   </ul>
-  <div class="buttons">
-    <a class="primary" href="https://github.com/quiro90/unicorn/releases">
-      <span data-es="Descargar" data-en="Download">Descargar</span>
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13m-6-6 6 6 6-6M5 21h14"/></svg>
-    </a>
-    <a class="secondary" href={base + 'how-it-works/'} data-es="Documentación →" data-en="Documentation →">Documentación →</a>
-  </div>
 </div>
 </section>
 
@@ -100,9 +101,7 @@ const managerAgents = [
 <h2>
 <span data-es="Más relevancia," data-en="More relevance,">Más relevancia,</span> <em data-es="menos ruido." data-en="less noise.">menos ruido.</em>
 </h2>
-<p data-es="Tu agente usa --words para indicar qué busca y --weight para priorizar una ruta o un término. Con cualquiera de las dos opciones, Unicorn selecciona los fragmentos más útiles y adapta el tamaño de la salida." data-en="Your agent uses --words to describe what it’s looking for and --weight to prioritize a path or term. With either option, Unicorn picks the most useful snippets and adapts the output size.">Tu agente usa --words para indicar qué busca y --weight para priorizar una ruta o un término. Con cualquiera de las dos opciones, Unicorn selecciona los fragmentos más útiles y adapta el tamaño de la salida.</p>
-<p data-es="También lee definiciones por nombre (archivo#nombre), documentos de oficina como Markdown y archivos comprimidos sin extraerlos." data-en="It also reads definitions by name (file#name), converts office documents to Markdown, and inspects archives without unpacking them.">También lee definiciones por nombre (archivo#nombre), documentos de oficina como Markdown y archivos comprimidos sin extraerlos.</p>
-<p data-es="Unicorn no oculta automáticamente archivos .env, claves ni certificados; los permisos siempre son los de tu agente." data-en="Unicorn does not automatically hide .env files, keys or certificates; permissions always belong to your agent.">Unicorn no oculta automáticamente archivos .env, claves ni certificados; los permisos siempre son los de tu agente.</p>
+<p data-es="Tu agente dice qué busca y qué priorizar. Unicorn elige los fragmentos más útiles y achica la respuesta." data-en="Your agent says what it's looking for and what to prioritize. Unicorn picks the most useful snippets and shortens the response.">Tu agente dice qué busca y qué priorizar. Unicorn elige los fragmentos más útiles y achica la respuesta.</p>
 <button type="button" class="tech-trigger" aria-haspopup="dialog" aria-controls="native-info" data-dialog="native-info"><span data-es="Cómo se integra con tus comandos" data-en="How it works with your commands">Cómo se integra con tus comandos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></button>
 </div>
 <div class="panel">
@@ -113,17 +112,14 @@ const managerAgents = [
 <div class="rankline">
 <span data-es="Definición principal" data-en="Main definition">Definición principal</span>
 <div class="score"><i class="score-96"></i></div>
-<small>0.96</small>
 </div>
 <div class="rankline">
 <span data-es="Configuración relacionada" data-en="Related config">Configuración relacionada</span>
 <div class="score"><i class="score-87"></i></div>
-<small>0.87</small>
 </div>
 <div class="rankline">
 <span data-es="Referencia secundaria" data-en="Secondary reference">Referencia secundaria</span>
 <div class="score"><i class="score-74"></i></div>
-<small>0.74</small>
 </div>
 <div class="rankline discard">
 <span data-es="Archivo de prueba sin relación" data-en="Unrelated test file">Archivo de prueba sin relación</span>
@@ -142,8 +138,7 @@ const managerAgents = [
 <div>
 <div class="kicker" data-es="03 · Relaciones de archivos" data-en="03 · File relations">03 · Relaciones de archivos</div>
 <h2><span data-es="Sabe qué archivos" data-en="Knows which files">Sabe qué archivos</span> <em data-es="van juntos." data-en="move together.">van juntos.</em></h2>
-<p data-es="A partir del historial de Git, tus búsquedas y las ediciones de tus agentes, Unicorn aprende qué rutas suelen tocarse juntas en cada proyecto y las sugiere al pie con -- often used with:." data-en="From Git history, searches and edits, Unicorn learns which paths are usually touched together in each project and suggests them under -- often used with:.">A partir del historial de Git, tus búsquedas y las ediciones de tus agentes, Unicorn aprende qué rutas suelen tocarse juntas en cada proyecto y las sugiere al pie con -- often used with:.</p>
-<p data-es="Además recuerda brevemente qué archivos acaba de ver el agente para no repetirle lo mismo en la siguiente búsqueda. No usa LLM ni guarda texto de conversaciones: solo rutas relativas, puntajes y huellas locales." data-en="It also keeps brief track of files the agent just saw so the next search shows fresh matches first. No LLM and no conversation text stored—only relative paths, scores and local hashes.">Además recuerda brevemente qué archivos acaba de ver el agente para no repetirle lo mismo en la siguiente búsqueda. No usa LLM ni guarda texto de conversaciones: solo rutas relativas, puntajes y huellas locales.</p>
+<p data-es="Unicorn aprende de Git y del uso qué archivos suelen tocarse juntos, y se los sugiere a tu agente. No guarda conversaciones." data-en="Unicorn learns from Git and everyday use which files are usually touched together, and suggests them to your agent. It stores no conversations.">Unicorn aprende de Git y del uso qué archivos suelen tocarse juntos, y se los sugiere a tu agente. No guarda conversaciones.</p>
 </div>
 <div class="memory-scene">
   <img class="illustration" src={base + 'unicorn.pet.runner.png'} alt="">
@@ -165,8 +160,7 @@ const managerAgents = [
       <div>
         <div class="kicker" data-es="04 · Configuración" data-en="04 · Setup">04 · Configuración</div>
         <h2><span data-es="Todo desde" data-en="Manage it all with">Todo desde</span> <em>Unicorn Manager.</em></h2>
-        <p data-es="Elegí qué agentes conectar, mirá tus estadísticas locales, administrá las relaciones de archivos, ajustá límites y actualizá o desinstalá desde un solo lugar." data-en="Choose which agents to connect, view local stats, manage file relations, tweak limits, and update or uninstall from one place.">Elegí qué agentes conectar, mirá tus estadísticas locales, administrá las relaciones de archivos, ajustá límites y actualizá o desinstalá desde un solo lugar.</p>
-        <p data-es="Todo se instala en ~/.unicorn sin permisos de administrador. Una vez configurado, Unicorn funciona aunque cierres el Manager." data-en="Everything installs under ~/.unicorn with no admin rights. Once configured, Unicorn keeps working even when the Manager is closed.">Todo se instala en ~/.unicorn sin permisos de administrador. Una vez configurado, Unicorn funciona aunque cierres el Manager.</p>
+<p data-es="Elegí tus agentes, mirá tus estadísticas, ajustá límites y actualizá desde un solo lugar. Se instala sin permisos de administrador." data-en="Choose your agents, view your stats, adjust limits and update from one place. It installs with no admin rights.">Elegí tus agentes, mirá tus estadísticas, ajustá límites y actualizá desde un solo lugar. Se instala sin permisos de administrador.</p>
       </div>
       <div class="manager-window" aria-hidden="true">
         <div class="manager-titlebar"><img src={base + 'unicorn.logo.png'} alt="" width="34" height="34"> Unicorn Manager <span>···</span></div>
@@ -194,8 +188,7 @@ const managerAgents = [
 <div>
 <div class="kicker" data-es="05 · Un toque de magia" data-en="05 · A touch of magic">05 · Un toque de magia</div>
 <h2 data-es="Búsquedas en segundos." data-en="Search results in seconds.">Búsquedas en segundos.</h2>
-<p data-es="Unicorn combina búsqueda léxica (BM25F) con dos modelos livianos de embeddings locales Blink —uno para código y otro multilingüe para texto y documentos— y fusiona ambos rankings." data-en="Unicorn combines lexical search (BM25F) with two lightweight local Blink embedding models—one for code and one multilingual for prose and documents—and merges both rankings.">Unicorn combina búsqueda léxica (BM25F) con dos modelos livianos de embeddings locales Blink —uno para código y otro multilingüe para texto y documentos— y fusiona ambos rankings.</p>
-<p data-es="Al no ejecutar ningún modelo generativo local, responde rápido, ocupa poco espacio y descarga los modelos de la memoria cuando dejás de buscar." data-en="Because it runs no local generative LLM, it stays fast, light on disk, and unloads the embedding models automatically after idle time.">Al no ejecutar ningún modelo generativo local, responde rápido, ocupa poco espacio y descarga los modelos de la memoria cuando dejás de buscar.</p>
+<p data-es="Combina búsqueda por palabras y por significado con dos modelos livianos que corren en tu equipo. Sin LLM generativo, responde rápido y ocupa poco." data-en="It combines search by words and by meaning, with two lightweight models that run on your machine. With no generative LLM, it stays fast and small.">Combina búsqueda por palabras y por significado con dos modelos livianos que corren en tu equipo. Sin LLM generativo, responde rápido y ocupa poco.</p>
 </div>
 <img class="illustration" src={base + 'unicorn.pet.magic.png'} alt="">
 </div>

@@ -1,12 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
 const base = import.meta.env.BASE_URL;
 ---
 <Layout title="Unicorn — A little magic" page="home">
 <main class="cloud-field">
-<section class="hero" id="home">
-<div class="wrap">
-<div>
+<Hero id="home" image="unicorn.pet.stand.png" next={{ href: '#story', es: 'LA HISTORIA', en: 'THE STORY' }}>
 <div class="kicker" data-es="Un ecosistema de contexto para agentes de IA" data-en="A context ecosystem for AI agents">Un ecosistema de contexto para agentes de IA</div>
 <h1 class="wordmark">Unicorn<i>.</i></h1>
 <div class="tagline">
@@ -19,27 +18,7 @@ const base = import.meta.env.BASE_URL;
 <a class="primary" href={base + 'unicorn/'} data-es="Conocé Unicorn →" data-en="Meet Unicorn →">Conocé Unicorn →</a>
 <a class="secondary" href={base + 'cloud/'} data-es="Conocé Unicorn Cloud →" data-en="Meet Unicorn Cloud →">Conocé Unicorn Cloud →</a>
 </div>
-</div>
-<div class="hero-art">
-<svg class="magic-wind" viewBox="0 0 500 500" aria-hidden="true">
-<path d="M40 315 C-20 210 110 125 258 145 S525 253 452 324" stroke="#b6ebdf" stroke-width="3"/>
-<path d="M47 366 C-11 306 155 350 276 280 S495 126 466 91" stroke="#d8c7f5" stroke-width="3"/>
-<path d="M53 407 C112 450 344 446 442 354" stroke="#f5d6aa" stroke-width="2.5"/>
-</svg>
-<span class="twinkle t1" aria-hidden="true">✦</span>
-<span class="twinkle t2" aria-hidden="true">✧</span>
-<span class="twinkle t3" aria-hidden="true">✦</span>
-<span class="twinkle t4" aria-hidden="true">✧</span>
-<span class="twinkle t5" aria-hidden="true">✦</span>
-<span class="twinkle t6" aria-hidden="true">✧</span>
-<img class="illustration" src={base + 'unicorn.pet.stand.png'} alt="">
-</div>
-</div>
-<a class="hint" href="#story">
-<span data-es="LA HISTORIA" data-en="THE STORY">LA HISTORIA</span>
-<b>↓</b>
-</a>
-</section>
+</Hero>
 
 <section class="magic story" id="story">
 <svg class="rainbow" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-hidden="true">
