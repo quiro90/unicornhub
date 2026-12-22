@@ -1,5 +1,5 @@
 ---
-title: How Unicorn works
+title: Unicorn documentation
 intro: "Your agent can look up a definition in code, a table in a document or which files change together. Everything runs locally on your machine."
 sections:
   - { id: ranking, name: "How results are ranked" }

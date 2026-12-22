@@ -1,5 +1,5 @@
 ---
-title: How Unicorn Cloud works
+title: Unicorn Cloud documentation
 intro: "Unicorn Cloud gives your AI assistants a persistent, shared memory. It is a remote MCP server: add one address, approve access and you're set."
 sections:
   - { id: start, name: "Get started" }

@@ -1,5 +1,5 @@
 ---
-title: Cómo funciona Unicorn
+title: Documentación de Unicorn
 intro: "Tu agente puede buscar una definición en el código, una tabla en un documento o qué archivos suelen cambiar juntos. Todo corre en tu equipo."
 sections:
   - { id: ranking, name: "Cómo se ordena una búsqueda" }

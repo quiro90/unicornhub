@@ -11,14 +11,24 @@ if (menu && button && langButton && themeButton) {
     button.setAttribute('aria-expanded', String(open));
   }
   button.onclick = () => openMenu(menu.hidden);
+  // Unicorn y Unicorn Cloud abren solos, sin JavaScript. Acá se cierran al tocar afuera, al elegir o con Escape.
+  const drops = [...document.querySelectorAll('.nav-drop')];
   document.addEventListener('click', e => {
     if (!button.contains(e.target)) openMenu(false);
+    drops.forEach(drop => {
+      if (!drop.querySelector('summary').contains(e.target)) drop.open = false;
+    });
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !menu.hidden) {
+    if (e.key !== 'Escape') return;
+    if (!menu.hidden) {
       openMenu(false);
       button.focus();
     }
+    drops.filter(drop => drop.open).forEach(drop => {
+      drop.open = false;
+      drop.querySelector('summary').focus();
+    });
   });
 
   function readSharedPref() {

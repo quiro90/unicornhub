@@ -12,8 +12,6 @@ const menuByPage: Record<PageKind, [string, string, string][]> = {
   home: [
     ['#home', 'Inicio', 'Home'],
     ['#story', 'La historia', 'The story'],
-    ['/unicorn/', 'Unicorn (Local)', 'Unicorn (Local)'],
-    ['/cloud/', 'Unicorn Cloud (MCP)', 'Unicorn Cloud (MCP)'],
     ['#get-involved', 'Soporte y comunidad', 'Support & community'],
   ],
   unicorn: [
@@ -25,7 +23,7 @@ const menuByPage: Record<PageKind, [string, string, string][]> = {
     ['#manager', 'Unicorn Manager', 'Unicorn Manager'],
     ['#speed', 'Un toque de magia', 'A touch of magic'],
     ['#demo', 'Ejemplos', 'Examples'],
-    ['/how-it-works/', 'Cómo funciona', 'How it works'],
+    ['/how-it-works/', 'Documentación', 'Documentation'],
     ['/release/', 'Release', 'Release'],
   ],
   cloud: [
@@ -34,7 +32,7 @@ const menuByPage: Record<PageKind, [string, string, string][]> = {
     ['#cloud-memory', 'Memoria compartida', 'Shared memory'],
     ['#cloud-control', 'Control y seguridad', 'Control & safety'],
     ['#cloud-how', 'Cómo se conecta', 'How it connects'],
-    ['/cloud/how-it-works/', 'Cómo funciona', 'How it works'],
+    ['/cloud/how-it-works/', 'Documentación', 'Documentation'],
   ],
   'unicorn-guide': [
     ['/', 'Inicio', 'Home'],
@@ -61,13 +59,36 @@ const menuByPage: Record<PageKind, [string, string, string][]> = {
     ['/', 'Inicio', 'Home'],
     ['/unicorn/', 'Unicorn', 'Unicorn'],
     ['/cloud/', 'Unicorn Cloud', 'Unicorn Cloud'],
-    ['/how-it-works/', 'Cómo funciona', 'How it works'],
+    ['/how-it-works/', 'Documentación', 'Documentation'],
   ],
 };
 
 const links = menuByPage[page];
-const isUnicorn = page === 'unicorn' || page === 'unicorn-guide' || page === 'release';
-const isCloud = page === 'cloud' || page === 'cloud-guide';
+
+// Lo principal de cada producto, a mano desde cualquier página. `page` marca dónde se está.
+interface Item { href: string; es: string; en: string; page?: PageKind }
+const products: { name: string; pages: PageKind[]; items: Item[] }[] = [
+  {
+    name: 'Unicorn',
+    pages: ['unicorn', 'unicorn-guide', 'release'],
+    items: [
+      { href: '/unicorn/', es: 'Inicio', en: 'Home', page: 'unicorn' },
+      { href: '/how-it-works/', es: 'Documentación', en: 'Documentation', page: 'unicorn-guide' },
+      { href: 'https://github.com/quiro90/unicorn', es: 'Código', en: 'Code' },
+    ],
+  },
+  {
+    name: 'Unicorn Cloud',
+    pages: ['cloud', 'cloud-guide'],
+    items: [
+      { href: '/cloud/', es: 'Inicio', en: 'Home', page: 'cloud' },
+      { href: '/cloud/how-it-works/', es: 'Documentación', en: 'Documentation', page: 'cloud-guide' },
+      { href: 'https://hub.unicornhub.cloud/terms', es: 'Términos', en: 'Terms' },
+      { href: 'https://hub.unicornhub.cloud/privacy', es: 'Privacidad', en: 'Privacy' },
+    ],
+  },
+];
+const address = (href: string) => (href.startsWith('/') ? base + href.slice(1) : href);
 ---
 <div class="progress" id="progress">
 </div>
@@ -80,8 +101,12 @@ const isCloud = page === 'cloud' || page === 'cloud-guide';
 <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
 <span class="nav-explore-label" data-es="Explorar" data-en="Explore">Explorar</span>
 </button>
-<a class="nav-control nav-product" href={base + 'unicorn/'} aria-current={isUnicorn ? 'page' : undefined}>Unicorn</a>
-<a class="nav-control nav-product" href={base + 'cloud/'} aria-current={isCloud ? 'page' : undefined}>Unicorn Cloud</a>
+{products.map(({ name, pages, items }) => <details class="nav-drop">
+<summary class="nav-control nav-product" aria-current={pages.includes(page) ? 'true' : undefined}><span>{name === 'Unicorn Cloud' ? <><span class="nav-long">Unicorn </span>Cloud</> : name}</span><svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></summary>
+<div class="menu">
+{items.map(item => <a href={address(item.href)} data-es={item.es} data-en={item.en} aria-current={item.page === page ? 'page' : undefined}>{item.es}</a>)}
+</div>
+</details>)}
 </div>
 <div class="navright">
 <a class="nav-control nav-github" href="https://github.com/quiro90/unicorn"><span aria-hidden="true">☆</span> GitHub</a>
@@ -96,7 +121,7 @@ const isCloud = page === 'cloud' || page === 'cloud-guide';
 </button>
 </div>
 <div class="menu" id="menu" hidden>
-{links.map(([href, es, en]) => <a href={href.startsWith('/') ? base + href.slice(1) : href} data-es={es} data-en={en}>{es}</a>)}
+{links.map(([href, es, en]) => <a href={address(href)} data-es={es} data-en={en}>{es}</a>)}
 </div>
 </nav>
 <script is:inline defer src={base + 'header.js'}></script>

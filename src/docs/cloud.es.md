@@ -1,5 +1,5 @@
 ---
-title: Cómo funciona Unicorn Cloud
+title: Documentación de Unicorn Cloud
 intro: "Unicorn Cloud les da a tus asistentes de IA una memoria persistente y compartida. Es un servidor MCP remoto: agregás una dirección, aprobás el acceso y listo."
 sections:
   - { id: start, name: "Empezar" }
