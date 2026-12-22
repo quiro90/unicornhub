@@ -11,11 +11,16 @@ interface Props {
   guide?: boolean;
   homeOnly?: boolean;
   connectSrc?: string;
+  /** Solo las páginas con una dirección por idioma (las guías): lo fija, y el botón de idioma lleva a la otra. */
+  lang?: 'es' | 'en';
+  description?: string;
 }
 
-const { title, page, guide = false, homeOnly = false, connectSrc = "'none'" } = Astro.props;
+const { title, page, guide = false, homeOnly = false, connectSrc = "'none'", lang, description } = Astro.props;
 const resolvedPage: PageKind = page ?? (homeOnly ? 'release' : guide ? 'unicorn-guide' : 'home');
 const base = import.meta.env.BASE_URL;
+const spanishPath = Astro.url.pathname.replace(/^\/en\//, '/');
+const address = (path: string) => new URL(path, Astro.site).href;
 const csp = [
   "default-src 'none'",
   "script-src 'self'",
@@ -29,7 +34,7 @@ const csp = [
 ].join('; ');
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang ?? 'es'} data-page-lang={lang}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -37,6 +42,12 @@ const csp = [
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content={csp}>
   <title>{title}</title>
+  {description && <meta name="description" content={description}>}
+  {lang && <>
+  <link rel="canonical" href={address(Astro.url.pathname)}>
+  <link rel="alternate" hreflang="es" href={address(spanishPath)}>
+  <link rel="alternate" hreflang="en" href={address('/en' + spanishPath)}>
+  </>}
   <link rel="icon" href={base + 'unicorn.logo.png'}>
   <script is:inline src={base + 'theme.js'}></script>
   <link rel="stylesheet" href={base + 'site.css'}>

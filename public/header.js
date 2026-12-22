@@ -103,8 +103,18 @@ if (menu && button && langButton && themeButton) {
     langButton.setAttribute('title', isEs ? 'Cambiar a inglés' : 'Switch to Spanish');
   }
 
+  // Las guías tienen una dirección por idioma: en español la de siempre, y en inglés la misma con /en/ adelante.
+  const GUIDES = ['/how-it-works/', '/cloud/how-it-works/'];
+  const guideAddress = (path, lang) => (lang === 'en' ? '/en' : '') + path.replace(/^\/en\//, '/');
+  const pageLanguage = document.documentElement.dataset.pageLang;
+  const openIn = lang => guideAddress(location.pathname, lang) + location.search + location.hash;
+
   function translate(lang) {
     document.documentElement.lang = lang;
+    document.querySelectorAll('a[href]').forEach(link => {
+      if (link.origin !== location.origin || !GUIDES.includes(guideAddress(link.pathname, 'es'))) return;
+      if (!link.getAttribute('href').startsWith('#')) link.pathname = guideAddress(link.pathname, lang);
+    });
     document.querySelectorAll('[data-es][data-en]').forEach(el => {
       el.textContent = el.dataset[lang];
     });
@@ -113,13 +123,17 @@ if (menu && button && langButton && themeButton) {
     document.dispatchEvent(new Event('unicorn-language'));
   }
 
-  translate(chosenLanguage ?? systemLanguage());
+  const wanted = chosenLanguage ?? systemLanguage();
+  // la dirección en español es la de siempre: quien usa el sitio en inglés sigue a la suya. La de inglés no se mueve.
+  if (pageLanguage === 'es' && wanted === 'en') location.replace(openIn('en'));
+  translate(pageLanguage ?? wanted);
 
   langButton.onclick = () => {
     chosenLanguage = document.documentElement.lang === 'es' ? 'en' : 'es';
     try { localStorage.setItem('unicorn-language', chosenLanguage); } catch {}
     writeSharedPref(chosenLanguage, chosenTheme);
-    translate(chosenLanguage);
+    if (pageLanguage) location.assign(openIn(chosenLanguage));
+    else translate(chosenLanguage);
   };
 
   themeButton.onclick = () => {

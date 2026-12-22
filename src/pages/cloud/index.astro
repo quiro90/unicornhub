@@ -24,7 +24,7 @@ const base = import.meta.env.BASE_URL;
     <strong data-es="Un servidor MCP remoto en Cloudflare" data-en="A remote MCP server on Cloudflare">Un servidor MCP remoto en Cloudflare</strong>{' '}
     <span data-es="que les da a tus asistentes de IA una memoria persistente y compartida." data-en="that gives your AI assistants persistent, shared memory.">que les da a tus asistentes de IA una memoria persistente y compartida.</span>
   </p>
-  <p class="intro-detail" data-es="Es un servicio separado de Unicorn local y no depende de él. Pensado para un uso más manual, aunque ofrece un modo automático que intenta recordar y guardar por su cuenta según el asistente." data-en="A separate service from local Unicorn with no dependency on it. Built around explicit tools and prompts, with an optional automatic mode that tries to recall and save on its own depending on the assistant.">Es un servicio separado de Unicorn local y no depende de él. Pensado para un uso más manual, aunque ofrece un modo automático que intenta recordar y guardar por su cuenta según el asistente.</p>
+  <p class="intro-detail" data-es="Es un servicio separado de Unicorn local y no depende de él. Tus asistentes saben para qué sirve la memoria y la usan cuando viene al caso o cuando se lo pedís." data-en="A separate service from local Unicorn with no dependency on it. Your assistants know what the memory is for and use it when it fits or when you ask.">Es un servicio separado de Unicorn local y no depende de él. Tus asistentes saben para qué sirve la memoria y la usan cuando viene al caso o cuando se lo pedís.</p>
   <ul class="powers">
     <li>
       <svg class="memory" viewBox="0 0 44 44" aria-hidden="true"><path d="M16 14a6 6 0 0 1 12 0v2h3a5 5 0 0 1 0 10h-2v2a7 7 0 0 1-14 0v-2h-2a5 5 0 0 1 0-10h3zM22 14v17"/></svg>
@@ -43,8 +43,8 @@ const base = import.meta.env.BASE_URL;
     <li>
       <svg class="search" viewBox="0 0 44 44" aria-hidden="true"><path d="M10 15h24M10 22h16M10 29h20M31 24l4 4-4 4"/></svg>
       <div>
-        <h3 data-es="Manual, con ayuda automática opcional" data-en="Manual, with optional auto hints">Manual, con ayuda automática opcional</h3>
-        <p data-es="Usalo con prompts y pedidos directos. Si activás Recordar solo y Guardar solo, el servidor le pide al asistente que lo haga —sin garantizar que todos los clientes lo sigan." data-en="Use prompts and direct requests. Turning on Auto-recall and Auto-save asks the assistant to do it automatically, though behavior depends on each client and is not guaranteed.">Usalo con prompts y pedidos directos. Si activás Recordar solo y Guardar solo, el servidor le pide al asistente que lo haga —sin garantizar que todos los clientes lo sigan.</p>
+        <h3 data-es="Vos pedís, tu asistente recuerda" data-en="You ask, your assistant remembers">Vos pedís, tu asistente recuerda</h3>
+        <p data-es="Usalo con pedidos directos o con sus atajos. Unicorn le explica al asistente para qué sirve cada herramienta, sin ordenarle que guarde o busque por su cuenta." data-en="Use direct requests or its shortcuts. Unicorn tells the assistant what each tool is for, without ordering it to save or search on its own.">Usalo con pedidos directos o con sus atajos. Unicorn le explica al asistente para qué sirve cada herramienta, sin ordenarle que guarde o busque por su cuenta.</p>
       </div>
     </li>
     <li>
@@ -96,7 +96,7 @@ const base = import.meta.env.BASE_URL;
 <br>
 <em data-es="Tus reglas." data-en="Your rules.">Tus reglas.</em>
 </h2>
-<p data-es="Desde el panel web podés buscar, leer, descargar en SQLite o borrar temas y tu cuenta cuando quieras. También elegís si dejar la memoria en solo lectura y si activar Recordar solo o Guardar solo." data-en="From the web dashboard you can filter, read, export as SQLite or delete topics and your account anytime. You also control read-only mode and whether Auto-recall or Auto-save are enabled.">Desde el panel web podés buscar, leer, descargar en SQLite o borrar temas y tu cuenta cuando quieras. También elegís si dejar la memoria en solo lectura y si activar Recordar solo o Guardar solo.</p>
+<p data-es="Desde el panel web podés buscar, leer, descargar en SQLite o borrar temas y tu cuenta cuando quieras. También podés dejar la memoria en solo lectura." data-en="From the web dashboard you can filter, read, export as SQLite or delete topics and your account anytime. You can also switch your memory to read-only.">Desde el panel web podés buscar, leer, descargar en SQLite o borrar temas y tu cuenta cuando quieras. También podés dejar la memoria en solo lectura.</p>
 <p data-es="Cada recuerdo vuelve envuelto en etiquetas <memory> avisando al asistente que es información y no instrucciones, y los asistentes solo acceden después de que apruebes el permiso." data-en="Every recalled note comes wrapped in <memory> tags reminding the assistant it is data, not instructions, and assistants only connect after you approve access.">Cada recuerdo vuelve envuelto en etiquetas &lt;memory&gt; avisando al asistente que es información y no instrucciones, y los asistentes solo acceden después de que apruebes el permiso.</p>
 <div class="provider-groups">
 <div class="provider-group">
@@ -140,12 +140,12 @@ const base = import.meta.env.BASE_URL;
     <span data-es="Ingresá en hub.unicornhub.cloud con Google, Microsoft o un código por correo." data-en="Open hub.unicornhub.cloud with Google, Microsoft or an email code.">Ingresá en hub.unicornhub.cloud con Google, Microsoft o un código por correo.</span>
   </li>
   <li>
-    <strong data-es="2. Elegí cómo usarlo" data-en="2. Choose your mode">2. Elegí cómo usarlo</strong>
-    <span data-es="Dejá prendidos Recordar/Guardar solo o apagalo para controlar cada guardado a mano." data-en="Keep Auto-recall / Auto-save enabled or switch them off to manage every note manually.">Dejá prendidos Recordar/Guardar solo o apagalo para controlar cada guardado a mano.</span>
+    <strong data-es="2. Agregá el MCP" data-en="2. Add the MCP">2. Agregá el MCP</strong>
+    <span data-es="Pegá mcp.unicornhub.cloud en tu asistente y aprobá el acceso." data-en="Paste mcp.unicornhub.cloud in your assistant and approve access.">Pegá mcp.unicornhub.cloud en tu asistente y aprobá el acceso.</span>
   </li>
   <li>
-    <strong data-es="3. Agregá el MCP" data-en="3. Add the MCP">3. Agregá el MCP</strong>
-    <span data-es="Conectá mcp.unicornhub.cloud en tu asistente y aprobá el acceso." data-en="Connect mcp.unicornhub.cloud in your assistant and approve access.">Conectá mcp.unicornhub.cloud en tu asistente y aprobá el acceso.</span>
+    <strong data-es="3. Pedile que recuerde" data-en="3. Ask it to remember">3. Pedile que recuerde</strong>
+    <span data-es="Decile qué guardar, y retomalo después desde cualquier otro asistente." data-en="Tell it what to save, then pick it up later from any other assistant.">Decile qué guardar, y retomalo después desde cualquier otro asistente.</span>
   </li>
 </ol>
 
