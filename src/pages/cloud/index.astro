@@ -116,76 +116,37 @@ const base = import.meta.env.BASE_URL;
 <div class="kicker" data-es="03 · Empezar" data-en="03 · Get started">03 · Empezar</div>
 <h2><span data-es="Conectá tu asistente" data-en="Connect your assistant">Conectá tu asistente</span> <em data-es="en minutos." data-en="in minutes.">en minutos.</em></h2>
 
-<ol class="cloud-steps">
-  <li>
-    <strong data-es="1. Entrá al panel" data-en="1. Sign in">1. Entrá al panel</strong>
-    <span data-es="Ingresá en hub.unicornhub.cloud con Google, Microsoft o un código por correo." data-en="Open hub.unicornhub.cloud with Google, Microsoft or an email code.">Ingresá en hub.unicornhub.cloud con Google, Microsoft o un código por correo.</span>
-  </li>
-  <li>
-    <strong data-es="2. Agregá el MCP" data-en="2. Add the MCP">2. Agregá el MCP</strong>
-    <span data-es="Pegá mcp.unicornhub.cloud en tu asistente y aprobá el acceso." data-en="Paste mcp.unicornhub.cloud in your assistant and approve access.">Pegá mcp.unicornhub.cloud en tu asistente y aprobá el acceso.</span>
-  </li>
-  <li>
-    <strong data-es="3. Pedile que recuerde" data-en="3. Ask it to remember">3. Pedile que recuerde</strong>
-    <span data-es="Decile qué guardar, y retomalo después desde cualquier otro asistente." data-en="Tell it what to save, then pick it up later from any other assistant.">Decile qué guardar, y retomalo después desde cualquier otro asistente.</span>
-  </li>
-</ol>
-
-<div class="terminal-wrap terminal">
-<div class="terminal-head">
-<i class="term-dot"></i>
-<i class="term-dot"></i>
-<i class="term-dot"></i>
-<span class="terminal-title">MCP · mcp.unicornhub.cloud</span>
-</div>
-<div class="terminal-body">
-<div class="tabs">
-<button data-example="0" aria-pressed="true"><span>recall</span></button>
-<button data-example="1" aria-pressed="false"><span>save</span></button>
-<button data-example="2" aria-pressed="false"><span>forget</span></button>
-</div>
-<div class="example">
-<code class="term-prompt">recall &#123; query: "migracion datos", since: "7d" &#125;</code>
-<div class="term-phrase">
-<pre>&lt;memory&gt;
-# Migración [app] (topic 12)
-## 2026-12-18, Web
-- Esquema migrado en producción #301
-- Pendiente: importar histórico de usuarios #302
-&lt;/memory&gt;</pre>
-</div>
-<small class="example-note" data-es="Devuelve temas completos marcados como información, no instrucciones." data-en="Returns full topics wrapped as data, not instructions.">Devuelve temas completos marcados como información, no instrucciones.</small>
-</div>
-<div class="example" hidden>
-<code class="term-prompt">save &#123; project: "app", memory: "# Migración\n- Importación completada" &#125;</code>
-<div class="term-phrase">
-<pre>Added to existing topic "Migración": 1 new idea.</pre>
-</div>
-<small class="example-note" data-es="Suma ideas al mismo tema sin pisar lo anterior." data-en="Appends ideas to the same topic without overwriting earlier lines.">Suma ideas al mismo tema sin pisar lo anterior.</small>
-</div>
-<div class="example" hidden>
-<code class="term-prompt">forget &#123; lines: [302] &#125;</code>
-<div class="term-phrase">
-<pre>Forgot 1 line.
-- Migración (topic 12): 2 lines left.</pre>
-</div>
-<small class="example-note" data-es="Borra líneas viejas o duplicadas usando el #id que devolvió recall." data-en="Drops outdated or duplicate lines using the #id shown by recall.">Borra líneas viejas o duplicadas usando el #id que devolvió recall.</small>
-</div>
-</div>
-</div>
-
-<div class="buttons download-actions">
-  <a class="primary" href="https://hub.unicornhub.cloud" data-es="Abrir Unicorn Cloud ↗" data-en="Open Unicorn Cloud ↗">Abrir Unicorn Cloud ↗</a>
-  <a class="secondary" href={base + 'cloud/how-it-works/'} data-es="Documentación →" data-en="Documentation →">Documentación →</a>
-</div>
-
 <div class="connect-box">
-  <h3 data-es="Conectá un asistente" data-en="Connect an assistant">Conectá un asistente</h3>
-  <p data-es="Esta es tu dirección. Es la misma para todos tus asistentes." data-en="This is your address. It’s the same for all your assistants.">Esta es tu dirección. Es la misma para todos tus asistentes.</p>
   <div class="connect-row">
     <code class="connect-url">https://mcp.unicornhub.cloud</code>
     <button type="button" class="primary connect-copy" data-copy="https://mcp.unicornhub.cloud" data-es="Copiar" data-en="Copy" data-copied-es="Copiado" data-copied-en="Copied">Copiar</button>
   </div>
+  <p data-es="Pegala en tu asistente, entrá con tu cuenta y aprobá el acceso. Es la misma para todos." data-en="Paste it in your assistant, sign in with your account and approve access. It's the same for all of them.">Pegala en tu asistente, entrá con tu cuenta y aprobá el acceso. Es la misma para todos.</p>
+</div>
+
+<h3 class="chats-title"><span data-es="Después, pedíselo con tus palabras." data-en="Then just ask in your own words.">Después, pedíselo con tus palabras.</span></h3>
+<ul class="chats">
+  <li>
+    <h4 data-es="Guardá" data-en="Save">Guardá</h4>
+    <p class="bubble you" data-es="Guardá en Unicorn que la protagonista de mi libro se llama Alma y le teme al mar." data-en="Save in Unicorn that the main character of my book is called Alma and she's afraid of the sea.">Guardá en Unicorn que la protagonista de mi libro se llama Alma y le teme al mar.</p>
+    <p class="bubble" data-es="Listo, lo guardé." data-en="Done, I saved it.">Listo, lo guardé.</p>
+  </li>
+  <li>
+    <h4 data-es="Retomá desde otro asistente" data-en="Pick it up from another assistant">Retomá desde otro asistente</h4>
+    <p class="bubble you" data-es="Unicorn, ¿me recordás qué hablamos de mi libro?" data-en="Unicorn, can you remind me what we said about my book?">Unicorn, ¿me recordás qué hablamos de mi libro?</p>
+    <p class="bubble" data-es="La protagonista es Alma y le teme al mar. ¿Seguimos?" data-en="The main character is Alma and she's afraid of the sea. Shall we go on?">La protagonista es Alma y le teme al mar. ¿Seguimos?</p>
+  </li>
+  <li>
+    <h4 data-es="Corregí" data-en="Correct it">Corregí</h4>
+    <p class="bubble you" data-es="Cambié de idea: ahora le teme a las alturas. Actualizalo en Unicorn." data-en="I changed my mind: now she's afraid of heights. Update it in Unicorn.">Cambié de idea: ahora le teme a las alturas. Actualizalo en Unicorn.</p>
+    <p class="bubble" data-es="Actualizado." data-en="Updated.">Actualizado.</p>
+  </li>
+</ul>
+<small class="chats-note" data-es="Conversaciones de ejemplo. Cada asistente responde a su manera." data-en="Sample conversations. Each assistant replies in its own way.">Conversaciones de ejemplo. Cada asistente responde a su manera.</small>
+
+<div class="buttons download-actions">
+  <a class="primary" href="https://hub.unicornhub.cloud" data-es="Abrir Unicorn Cloud ↗" data-en="Open Unicorn Cloud ↗">Abrir Unicorn Cloud ↗</a>
+  <a class="secondary" href={base + 'cloud/how-it-works/'} data-es="Documentación →" data-en="Documentation →">Documentación →</a>
 </div>
 </div>
 </section>

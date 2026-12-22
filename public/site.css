@@ -1223,36 +1223,44 @@ p code {
   font-size: 13.5px;
 }
 .download .download-actions { justify-content: center; margin: 28px auto 0; }
-.cloud-steps {
+.chats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   list-style: none;
   padding: 0;
-  margin: 0 auto 28px;
+  margin: 0 auto 14px;
   max-width: var(--frame);
   text-align: left;
 }
-.cloud-steps li {
-  padding: 18px 20px;
+.chats li {
+  padding: 18px 18px 20px;
   border-radius: 16px;
   border: 1px solid var(--line);
   background: var(--surface);
   box-shadow: var(--shadow-soft);
 }
-.cloud-steps strong {
-  display: block;
-  margin-bottom: 6px;
+.chats h4 {
+  margin: 0 0 12px;
   font-size: 15.5px;
   font-weight: 600;
   color: var(--ink);
 }
-.cloud-steps span {
-  display: block;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--muted);
+.chats .bubble { width: fit-content; max-width: 92%; margin: 0 0 9px; }
+.chats .bubble:last-child { margin-bottom: 0; }
+.chats .you {
+  margin-left: auto;
+  border-radius: 12px 12px 4px 12px;
+  background: var(--bubble-good-bg);
+  color: var(--bubble-good-ink);
 }
+.chats-title {
+  margin: 38px 0 18px;
+  font: 600 clamp(20px, 2vw, 25px)/1.25 var(--font-sans);
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.chats-note { color: var(--muted); font-size: 13px; }
 .legal-links {
   margin: 18px auto 0;
   font-size: 13.5px;
@@ -1266,7 +1274,7 @@ p code {
 }
 .legal-links a:hover { text-decoration-color: currentColor; }
 .connect-box {
-  margin: 34px auto 0;
+  margin: 0 auto;
   max-width: 720px;
   padding: clamp(20px, 2.8vw, 28px);
   border-radius: 18px;
@@ -1275,16 +1283,8 @@ p code {
   box-shadow: var(--shadow-soft);
   text-align: left;
 }
-.connect-box h3 {
-  margin: 0 0 6px;
-  font-family: var(--display);
-  font-size: clamp(19px, 1.8vw, 22px);
-  font-weight: 600;
-  letter-spacing: -.02em;
-  color: var(--ink);
-}
 .connect-box p {
-  margin: 0 0 16px;
+  margin: 14px 0 0;
   max-width: none;
   font-size: 14.5px;
   line-height: 1.5;
@@ -1524,7 +1524,7 @@ footer {
   .cloud-puff.tiny { width: clamp(40px, 13vw, 80px); }
   .magic .rainbow { height: 310px; width: 160%; left: -30%; }
   .magic .mascot-small { width: min(195px, 52vw); max-height: 28svh; }
-  .powers, .comparison, .story-grid, .cloud-steps { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .powers, .comparison, .story-grid, .chats { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
   .nav-github { display: none; }
   .nav-explore-label { display: none; }
   .powers li { gap: 12px; }
